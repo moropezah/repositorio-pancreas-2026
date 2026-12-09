@@ -1,0 +1,1244 @@
+{
+ "grupos": [
+  [
+   "pa",
+   "Pancreatitis aguda: fluidos, analgesia y soporte"
+  ],
+  [
+   "inf",
+   "Antibióticos: colangitis y necrosis infectada"
+  ],
+  [
+   "htg",
+   "Hipertrigliceridemia"
+  ],
+  [
+   "cpre",
+   "Prevención de pancreatitis post-CPRE"
+  ],
+  [
+   "pc",
+   "Dolor en pancreatitis crónica"
+  ],
+  [
+   "ipe",
+   "Insuficiencia exocrina y nutrición"
+  ],
+  [
+   "dm",
+   "Diabetes del páncreas exocrino (3c)"
+  ],
+  [
+   "aip",
+   "Pancreatitis autoinmune e IgG4"
+  ],
+  [
+   "pdac",
+   "Adenocarcinoma: terapia sistémica"
+  ],
+  [
+   "pal",
+   "Paliación y trombosis en cáncer"
+  ],
+  [
+   "tne",
+   "Tumores neuroendocrinos"
+  ]
+ ],
+ "cobertura": {
+  "hosp": [
+   "Hospitalario",
+   "Uso intrahospitalario: arsenal del establecimiento"
+  ],
+  "bol": [
+   "Bolsillo / plan",
+   "Disponible en Chile; costo de bolsillo o según plan de salud"
+  ],
+  "onc": [
+   "Arsenal oncológico",
+   "Cáncer de páncreas sin GES (diciembre 2026): acceso por arsenal oncológico del prestador, protocolo institucional o seguro"
+  ],
+  "gpal": [
+   "GES alivio del dolor",
+   "GES Alivio del dolor y cuidados paliativos por cáncer avanzado (opioides y coadyuvantes)"
+  ],
+  "nd": [
+   "No disponible",
+   "Sin registro o sin comercialización habitual en Chile a diciembre 2026 (verificar en ISP)"
+  ],
+  "ver": [
+   "Por verificar",
+   "Disponibilidad comercial en Chile no confirmada"
+  ]
+ },
+ "farmacos": [
+  {
+   "id": "ringer",
+   "n": "Ringer lactato",
+   "g": "pa",
+   "cl": "Cristaloide balanceado.",
+   "ind": "Reposición en pancreatitis aguda (preferido sobre suero fisiológico). Hidratación periprocedimiento para prevenir pancreatitis post-CPRE si no se puede usar AINE.",
+   "dos": "<b>Pancreatitis</b>: bolo de 10 mL/kg en 1–2 h <i>solo si hay hipovolemia</i>; luego <b>1,5 mL/kg/h</b>, reevaluando a las 3, 12, 24, 48 y 72 h.<br><b>Post-CPRE (sin AINE)</b>: 3 mL/kg/h durante la CPRE, 20 mL/kg al terminar y 3 mL/kg/h por 8 h.",
+   "aj": "Reducir en insuficiencia cardíaca, ERC avanzada o cirrosis. Evitar en hiperkalemia grave e hipercalcemia (contiene calcio).",
+   "mon": "Metas: FC &lt; 120, PAM 65–85, diuresis &gt; 0,5 mL/kg/h, BUN y hematocrito que bajan. Suspender ante sobrecarga o al tolerar la vía oral.",
+   "ea": "Sobrecarga de volumen, edema pulmonar, síndrome compartimental abdominal.",
+   "cob": [
+    "hosp"
+   ],
+   "ch": "Arsenal hospitalario.",
+   "ev": "WATERFALL (NEJM 2022) · ACG 2024 · IAP 2025",
+   "lin": "1.ª línea en la reposición de la pancreatitis aguda.",
+   "resp": "Mejoría de FC, diuresis y BUN en 6–24 h; sin respuesta a volumen adecuado → vasopresor, no más bolos.",
+   "plan": [
+    [
+     "Ingreso",
+     "Evaluar volemia; bolo solo si hipovolemia"
+    ],
+    [
+     "3 y 12 h",
+     "FC, PAM, diuresis, signos de sobrecarga"
+    ],
+    [
+     "24–72 h",
+     "BUN, hematocrito, creatinina; suspender al tolerar vía oral"
+    ]
+   ]
+  },
+  {
+   "id": "paracetamol",
+   "n": "Paracetamol",
+   "g": "pa",
+   "cl": "Analgésico y antipirético de acción central.",
+   "ind": "Primer escalón analgésico en pancreatitis aguda y crónica.",
+   "dos": "1 g cada 6–8 h VO o EV; máximo 4 g/día.",
+   "aj": "Máximo 2–3 g/día con alcohol, hepatopatía o peso bajo.",
+   "mon": "Dolor por EVA; si no basta, sumar metamizol u opioide.",
+   "ea": "Hepatotoxicidad en sobredosis o con alcohol.",
+   "cob": [
+    "hosp",
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "ACG 2024"
+  },
+  {
+   "id": "metamizol",
+   "n": "Metamizol",
+   "g": "pa",
+   "cl": "Analgésico no opioide (pirazolona).",
+   "ind": "Dolor moderado en pancreatitis aguda (multimodal).",
+   "dos": "1–2 g EV cada 8 h; máximo 6 g/día.",
+   "aj": "Evitar en historia de agranulocitosis o discrasias.",
+   "mon": "—",
+   "ea": "Agranulocitosis (rara), hipotensión con infusión rápida, reacciones alérgicas.",
+   "cob": [
+    "hosp",
+    "bol"
+   ],
+   "ch": "Ampliamente usado en Chile.",
+   "ev": "Práctica habitual · IAP 2025 (analgesia multimodal)"
+  },
+  {
+   "id": "morfina",
+   "n": "Morfina",
+   "g": "pa",
+   "cl": "Agonista opioide μ.",
+   "ind": "Dolor intenso en pancreatitis aguda; dolor por cáncer.",
+   "dos": "<b>Agudo</b>: 2–3 mg EV cada 3–4 h titulado, o 5–10 mg SC cada 4 h.<br><b>Cáncer</b>: 5–10 mg VO cada 4 h (liberación inmediata) y convertir a liberación prolongada.",
+   "aj": "Falla renal: preferir fentanilo o hidromorfona (metabolitos activos).",
+   "mon": "Sedación, frecuencia respiratoria; constipación (laxante desde el inicio).",
+   "ea": "Depresión respiratoria, náuseas, constipación, prurito. No empeora el curso de la pancreatitis.",
+   "cob": [
+    "hosp",
+    "gpal"
+   ],
+   "ch": "Arsenal hospitalario; morfina oral en el GES de alivio del dolor por cáncer avanzado.",
+   "ev": "ACG 2024 · IAP 2025"
+  },
+  {
+   "id": "fentanilo",
+   "n": "Fentanilo",
+   "g": "pa",
+   "cl": "Opioide sintético de alta potencia.",
+   "ind": "Dolor intenso con falla renal; UPC; dolor oncológico (transdérmico).",
+   "dos": "25–50 µg EV en bolos o 0,5–1 µg/kg/h en infusión. Transdérmico 12–25 µg/h en oncológico estable.",
+   "aj": "Sin metabolitos activos renales.",
+   "mon": "Sedación, FR.",
+   "ea": "Depresión respiratoria, rigidez torácica en bolo rápido.",
+   "cob": [
+    "hosp",
+    "gpal"
+   ],
+   "ch": "Arsenal hospitalario; transdérmico en el GES de alivio del dolor.",
+   "ev": "—"
+  },
+  {
+   "id": "ondansetron",
+   "n": "Ondansetrón",
+   "g": "pa",
+   "cl": "Antagonista 5-HT3.",
+   "ind": "Náuseas y vómitos en pancreatitis.",
+   "dos": "4–8 mg EV o VO cada 8 h.",
+   "aj": "—",
+   "mon": "ECG si hay otros fármacos que prolongan QT.",
+   "ea": "Prolongación de QT, constipación, cefalea.",
+   "cob": [
+    "hosp",
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "—"
+  },
+  {
+   "id": "enoxaparina",
+   "n": "Enoxaparina (HBPM)",
+   "g": "pa",
+   "cl": "Heparina de bajo peso molecular (anti-Xa).",
+   "ind": "Tromboprofilaxis en pancreatitis hospitalizada; tratamiento de trombosis esplácnica o de TEV asociado a cáncer.",
+   "dos": "<b>Profilaxis</b>: 40 mg SC al día.<br><b>Tratamiento</b>: 1 mg/kg cada 12 h.",
+   "aj": "ClCr &lt; 30: profilaxis 20 mg/día; tratamiento 1 mg/kg/día.",
+   "mon": "Plaquetas; anti-Xa en obesos extremos o falla renal.",
+   "ea": "Sangrado (cuidado con pseudoaneurisma o necrosis hemorrágica), trombocitopenia inducida por heparina.",
+   "cob": [
+    "hosp",
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "ACG 2024 · IAP 2025"
+  },
+  {
+   "id": "meropenem",
+   "n": "Meropenem",
+   "g": "inf",
+   "cl": "Carbapenémico de amplio espectro con buena penetración en necrosis.",
+   "ind": "Necrosis infectada; colangitis grave o con riesgo de multirresistencia. <b>No</b> como profilaxis.",
+   "dos": "1 g EV cada 8 h.",
+   "aj": "Ajustar a función renal.",
+   "mon": "Desescalar con cultivos (sangre, punción o drenaje). Duración guiada por el control del foco.",
+   "ea": "Convulsiones (raras), diarrea por <i>C. difficile</i>, selección de resistencias.",
+   "cob": [
+    "hosp"
+   ],
+   "ch": "Arsenal hospitalario.",
+   "ev": "IAP 2025 · ESGE 2018",
+   "lin": "1.ª línea empírica en necrosis infectada.",
+   "resp": "Estabilidad o mejoría en 48–72 h permite postergar el drenaje hasta la encapsulación (POINTER).",
+   "plan": [
+    [
+     "Inicio",
+     "Hemocultivos; no puncionar de rutina"
+    ],
+    [
+     "48–72 h",
+     "Respuesta clínica, PCR, procalcitonina"
+    ],
+    [
+     "Semanal",
+     "Imagen si hay deterioro; drenaje si falla"
+    ]
+   ]
+  },
+  {
+   "id": "ciprometro",
+   "n": "Ciprofloxacino + metronidazol",
+   "g": "inf",
+   "cl": "Fluoroquinolona + nitroimidazol (cobertura de gramnegativos y anaerobios).",
+   "ind": "Alternativa en necrosis infectada (alergia a β-lactámicos) o colangitis leve a moderada.",
+   "dos": "Ciprofloxacino 400 mg EV cada 12 h (500–750 mg VO cada 12 h) + metronidazol 500 mg cada 8 h.",
+   "aj": "Ajuste renal de ciprofloxacino.",
+   "mon": "Desescalar según cultivos.",
+   "ea": "Tendinopatía, QT largo, disglicemia; metronidazol: efecto antabús, neuropatía en uso prolongado.",
+   "cob": [
+    "hosp",
+    "bol"
+   ],
+   "ch": "Disponibles.",
+   "ev": "IAP 2025"
+  },
+  {
+   "id": "piptazo",
+   "n": "Piperacilina-tazobactam",
+   "g": "inf",
+   "cl": "Penicilina antipseudomónica con inhibidor de β-lactamasa.",
+   "ind": "Colangitis moderada a grave; infección nosocomial.",
+   "dos": "4,5 g EV cada 6 h (o infusión extendida).",
+   "aj": "Ajuste renal.",
+   "mon": "Cultivos de bilis en la CPRE.",
+   "ea": "Nefrotoxicidad (con vancomicina), hipokalemia.",
+   "cob": [
+    "hosp"
+   ],
+   "ch": "Arsenal hospitalario.",
+   "ev": "Tokio 2018"
+  },
+  {
+   "id": "insulina_ev",
+   "n": "Insulina cristalina EV",
+   "g": "htg",
+   "cl": "Activa la lipoproteinlipasa: degrada quilomicrones.",
+   "ind": "Pancreatitis por hipertrigliceridemia (con o sin hiperglicemia).",
+   "dos": "<b>0,1–0,3 U/kg/h</b> en infusión; agregar glucosa al 5–10 % si la glicemia es &lt; 200 mg/dL. Mantener hasta triglicéridos &lt; 500 mg/dL.",
+   "aj": "—",
+   "mon": "Glicemia cada 1–2 h, potasio cada 4–6 h, triglicéridos cada 12–24 h.",
+   "ea": "Hipoglicemia, hipokalemia.",
+   "cob": [
+    "hosp"
+   ],
+   "ch": "Arsenal hospitalario.",
+   "ev": "ACG 2024 · IAP 2025",
+   "lin": "1.ª línea en pancreatitis por hipertrigliceridemia.",
+   "resp": "Descenso de triglicéridos de ≈ 40–60 % en 24 h; si no baja o hay deterioro, considerar plasmaféresis.",
+   "plan": [
+    [
+     "Inicio",
+     "Insulina + glucosa si corresponde"
+    ],
+    [
+     "Cada 1–2 h",
+     "Glicemia"
+    ],
+    [
+     "Cada 12–24 h",
+     "Triglicéridos; suspender con TG &lt; 500 mg/dL"
+    ]
+   ]
+  },
+  {
+   "id": "fenofibrato",
+   "n": "Fenofibrato",
+   "g": "htg",
+   "cl": "Agonista PPAR-α: reduce triglicéridos 30–50 %.",
+   "ind": "Prevención secundaria tras pancreatitis por hipertrigliceridemia.",
+   "dos": "145–200 mg/día según formulación.",
+   "aj": "ClCr 30–60: reducir dosis; evitar con ClCr &lt; 30.",
+   "mon": "Triglicéridos a las 4–8 semanas (meta &lt; 500, idealmente &lt; 200 mg/dL); transaminasas, creatinina.",
+   "ea": "Miopatía (más con estatinas), aumento de creatinina, colelitiasis.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "ACG 2024",
+   "lin": "1.ª línea al alta tras pancreatitis por hipertrigliceridemia.",
+   "resp": "Efecto en 2–4 semanas.",
+   "plan": [
+    [
+     "Alta",
+     "Iniciar junto a dieta, control glicémico y cero alcohol"
+    ],
+    [
+     "4–8 semanas",
+     "Perfil lipídico, CK si mialgias, creatinina"
+    ]
+   ]
+  },
+  {
+   "id": "omega3",
+   "n": "Ácidos grasos omega-3 (EPA/DHA)",
+   "g": "htg",
+   "cl": "Reducen la síntesis hepática de VLDL.",
+   "ind": "Hipertrigliceridemia grave, asociado a fibrato.",
+   "dos": "2–4 g/día de EPA + DHA.",
+   "aj": "—",
+   "mon": "Triglicéridos.",
+   "ea": "Molestias digestivas; fibrilación auricular en dosis altas de EPA.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible (concentración variable según producto).",
+   "ev": "—"
+  },
+  {
+   "id": "apoc3",
+   "n": "Inhibidores de APOC3 (olezarsén, volanesorsén)",
+   "g": "htg",
+   "cl": "Oligonucleótidos antisentido contra APOC3.",
+   "ind": "Síndrome de quilomicronemia familiar con pancreatitis recurrente.",
+   "dos": "Olezarsén 80 mg SC mensual (esquema aprobado en EE.UU.).",
+   "aj": "—",
+   "mon": "Plaquetas (volanesorsén: trombocitopenia).",
+   "ea": "Trombocitopenia (volanesorsén), reacciones en el sitio de inyección.",
+   "cob": [
+    "nd"
+   ],
+   "ch": "Acceso excepcional y de muy alto costo.",
+   "ev": "Olezarsén: FDA 2024"
+  },
+  {
+   "id": "aine_rectal",
+   "n": "Indometacina o diclofenaco rectal",
+   "g": "cpre",
+   "cl": "AINE: inhibe la cascada inflamatoria tras la lesión pancreática.",
+   "ind": "Prevención de pancreatitis post-CPRE en <b>todo</b> paciente sin contraindicación.",
+   "dos": "<b>100 mg rectal</b> inmediatamente antes o durante la CPRE (dosis única).",
+   "aj": "Contraindicado en alergia a AINE, falla renal, úlcera activa, embarazo &gt; 30 semanas.",
+   "mon": "—",
+   "ea": "Sangrado digestivo (raro en dosis única).",
+   "cob": [
+    "hosp",
+    "bol"
+   ],
+   "ch": "Diclofenaco 100 mg en supositorio, ampliamente disponible; equivalente.",
+   "ev": "ESGE 2020 · ASGE 2023 · IAP 2025 · SVI (Lancet 2024)",
+   "lin": "1.ª línea universal; en alto riesgo se suma prótesis pancreática.",
+   "resp": "—"
+  },
+  {
+   "id": "ntg",
+   "n": "Nitroglicerina sublingual",
+   "g": "cpre",
+   "cl": "Relaja el esfínter de Oddi.",
+   "ind": "Prevención de pancreatitis post-CPRE si el AINE y la hidratación están contraindicados.",
+   "dos": "≈ 5 mg sublingual antes de la CPRE.",
+   "aj": "Evitar con hipotensión o inhibidores de PDE-5.",
+   "mon": "Presión arterial.",
+   "ea": "Hipotensión, cefalea.",
+   "cob": [
+    "hosp"
+   ],
+   "ch": "Disponible en el arsenal.",
+   "ev": "ESGE 2020 (alternativa)"
+  },
+  {
+   "id": "tramadol",
+   "n": "Tramadol",
+   "g": "pc",
+   "cl": "Opioide débil con inhibición de recaptación de serotonina y noradrenalina.",
+   "ind": "Dolor de pancreatitis crónica que no cede a analgésicos simples.",
+   "dos": "50–100 mg cada 6–8 h; máximo 400 mg/día (300 mg en &gt; 75 años).",
+   "aj": "ClCr &lt; 30: cada 12 h, máximo 200 mg/día. Cirrosis: cada 12 h.",
+   "mon": "Dolor, función, signos de mal uso.",
+   "ea": "Náuseas, convulsiones, síndrome serotoninérgico con ISRS, hiponatremia.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "ACG 2020 · UEG 2017",
+   "lin": "Opioide de elección en PC (preferido a opioides potentes).",
+   "resp": "Evaluar a las 2–4 semanas; sin respuesta, buscar causa tratable o componente neuropático.",
+   "plan": [
+    [
+     "Inicio",
+     "50 mg cada 8 h"
+    ],
+    [
+     "2–4 semanas",
+     "Dolor y función; agregar adyuvante si hay componente neuropático"
+    ]
+   ]
+  },
+  {
+   "id": "pregabalina",
+   "n": "Pregabalina",
+   "g": "pc",
+   "cl": "Ligando α2δ: reduce la sensibilización central.",
+   "ind": "Dolor de pancreatitis crónica con componente neuropático o central.",
+   "dos": "75 mg cada 12 h; subir cada 3–7 días hasta 150–300 mg cada 12 h.",
+   "aj": "Ajuste renal (ClCr &lt; 60: reducir a la mitad).",
+   "mon": "Respuesta a 3 semanas; somnolencia, mareo, edema.",
+   "ea": "Somnolencia, mareo, edema, aumento de peso; mal uso.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible (genéricos).",
+   "ev": "Olesen (Gastroenterology 2011)",
+   "lin": "Adyuvante de elección en dolor neuropático/central de la PC.",
+   "resp": "Beneficio modesto en 3 semanas (ECA).",
+   "plan": [
+    [
+     "Inicio",
+     "75 mg cada 12 h"
+    ],
+    [
+     "Semanas 1–3",
+     "Titular según tolerancia"
+    ],
+    [
+     "Semana 3–4",
+     "Evaluar respuesta; suspender si no hay beneficio"
+    ]
+   ]
+  },
+  {
+   "id": "tca",
+   "n": "Amitriptilina / nortriptilina",
+   "g": "pc",
+   "cl": "Antidepresivos tricíclicos (neuromoduladores).",
+   "ind": "Dolor crónico con sensibilización central; insomnio asociado.",
+   "dos": "10–25 mg en la noche; subir a 50–75 mg según tolerancia.",
+   "aj": "Evitar en cardiopatía, glaucoma, adultos mayores (preferir nortriptilina).",
+   "mon": "ECG basal en &gt; 50 años o cardiopatía.",
+   "ea": "Sequedad, constipación, somnolencia, arritmias.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponibles.",
+   "ev": "UEG 2017"
+  },
+  {
+   "id": "duloxetina",
+   "n": "Duloxetina",
+   "g": "pc",
+   "cl": "Inhibidor de recaptación de serotonina y noradrenalina.",
+   "ind": "Dolor crónico con componente neuropático o depresión asociada.",
+   "dos": "30 mg/día por 1 semana, luego 60 mg/día.",
+   "aj": "Evitar con ClCr &lt; 30 y en hepatopatía.",
+   "mon": "Presión arterial, ánimo.",
+   "ea": "Náuseas, hiperhidrosis, síndrome de discontinuación.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "—"
+  },
+  {
+   "id": "antiox",
+   "n": "Antioxidantes (selenio, vitaminas C y E, metionina)",
+   "g": "pc",
+   "cl": "Reducen el estrés oxidativo (hipótesis).",
+   "ind": "Dolor de pancreatitis crónica: evidencia inconsistente.",
+   "dos": "Combinaciones de los ensayos (selenio 600 µg, vitamina C 0,54 g, vitamina E 270 UI, β-caroteno 9.000 UI, metionina 2 g/día).",
+   "aj": "—",
+   "mon": "—",
+   "ea": "Molestias digestivas.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Preparados de farmacia; no se recomiendan de rutina.",
+   "ev": "ACG 2020 · UEG 2017"
+  },
+  {
+   "id": "pancreatina",
+   "n": "Pancreatina con microesferas de cubierta entérica (PERT)",
+   "g": "ipe",
+   "cl": "Lipasa, proteasas y amilasa porcinas.",
+   "ind": "Insuficiencia exocrina (pancreatitis crónica, pancreatectomía, fibrosis quística); empírica en cáncer de cabeza irresecable.",
+   "dos": "<b>40.000–50.000 UL de lipasa por comida principal</b> y 20.000–25.000 por colación, <b>durante</b> la comida. Titular hasta 2–3 veces.",
+   "aj": "Fibrosis quística: no superar 10.000 UL/kg/día (colonopatía fibrosante).",
+   "mon": "Peso, síntomas, vitaminas liposolubles, prealbúmina; densitometría.",
+   "ea": "Molestias digestivas; hiperuricemia en dosis muy altas.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Presentaciones de 10.000 y 25.000 UL (verificar disponibilidad); sin GES ni Ley Ricarte Soto: costo de bolsillo relevante.",
+   "ev": "UEG 2025 · AGA 2023",
+   "lin": "Pilar del tratamiento de la IPE.",
+   "resp": "Menos esteatorrea en días; recuperación de peso en 1–3 meses.",
+   "plan": [
+    [
+     "Inicio",
+     "50.000 UL/comida + 25.000/colación"
+    ],
+    [
+     "4–8 semanas",
+     "Peso y síntomas; si no responde, duplicar"
+    ],
+    [
+     "Sin respuesta",
+     "Agregar IBP; luego buscar SIBO, celíaca, ácidos biliares"
+    ],
+    [
+     "Anual",
+     "Vitaminas A, D, E, K, Mg; densitometría cada 1–2 años"
+    ]
+   ]
+  },
+  {
+   "id": "ibp_pert",
+   "n": "IBP como coadyuvante de PERT",
+   "g": "ipe",
+   "cl": "Elevan el pH duodenal: protegen la lipasa y la liberación de la cubierta entérica.",
+   "ind": "Respuesta insuficiente a PERT en dosis adecuada.",
+   "dos": "Omeprazol 20–40 mg o esomeprazol 20–40 mg antes del desayuno (o cada 12 h).",
+   "aj": "—",
+   "mon": "Respuesta clínica.",
+   "ea": "Hipomagnesemia, déficit de B12, infecciones entéricas en uso prolongado.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "UEG 2025"
+  },
+  {
+   "id": "vitd",
+   "n": "Vitamina D (colecalciferol) y calcio",
+   "g": "ipe",
+   "cl": "Reposición de vitamina liposoluble.",
+   "ind": "Déficit de vitamina D y osteopenia u osteoporosis en pancreatitis crónica o IPE.",
+   "dos": "Déficit: 50.000 UI semanal por 8 semanas, luego 1.000–4.000 UI/día. Calcio 1.000–1.200 mg/día (dieta + suplemento).",
+   "aj": "—",
+   "mon": "25-OH vitamina D a los 3 meses; densitometría.",
+   "ea": "Hipercalcemia (rara).",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "UEG 2025 · ACG 2020"
+  },
+  {
+   "id": "adek",
+   "n": "Vitaminas A, E y K",
+   "g": "ipe",
+   "cl": "Vitaminas liposolubles.",
+   "ind": "Déficit documentado en IPE (ceguera nocturna, neuropatía, coagulopatía).",
+   "dos": "Según el déficit: vitamina A 10.000–25.000 UI/día; E 400–800 UI/día; K 1–10 mg/día.",
+   "aj": "Evitar exceso de vitamina A (hepatotoxicidad, teratogenia).",
+   "mon": "Niveles a los 3–6 meses; INR para K.",
+   "ea": "Toxicidad por vitamina A.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponibles; combinaciones específicas de difícil acceso.",
+   "ev": "UEG 2025"
+  },
+  {
+   "id": "metformina",
+   "n": "Metformina",
+   "g": "dm",
+   "cl": "Biguanida: reduce la producción hepática de glucosa.",
+   "ind": "Diabetes del páncreas exocrino con hiperglicemia leve, sin desnutrición.",
+   "dos": "500 mg/día con comida; subir hasta 2.000 mg/día.",
+   "aj": "ClCr 30–45: máximo 1.000 mg/día; &lt; 30: suspender.",
+   "mon": "HbA1c cada 3 meses; B12 anual.",
+   "ea": "Diarrea (confunde con IPE), acidosis láctica (rara), baja de peso no deseada.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "Revisiones de diabetes del páncreas exocrino (3c)",
+   "lin": "1.ª línea en hiperglicemia leve sin desnutrición.",
+   "resp": "HbA1c a los 3 meses."
+  },
+  {
+   "id": "insulina_bb",
+   "n": "Insulina basal-bolo",
+   "g": "dm",
+   "cl": "Reposición fisiológica de insulina.",
+   "ind": "Diabetes 3c con desnutrición, descompensación o tras pancreatectomía.",
+   "dos": "Iniciar 0,2–0,3 U/kg/día (mitad basal, mitad prandial); titular con autocontrol.",
+   "aj": "Riesgo alto de hipoglicemia (déficit de glucagón): metas menos estrictas en alcohol o malabsorción.",
+   "mon": "Autocontrol o monitor continuo; educación en hipoglicemia y glucagón de rescate.",
+   "ea": "Hipoglicemia grave.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Insulinas humanas en la red pública (programa de diabetes); análogos según cobertura.",
+   "ev": "—"
+  },
+  {
+   "id": "prednisona",
+   "n": "Prednisona",
+   "g": "aip",
+   "cl": "Corticoide.",
+   "ind": "Inducción de remisión en pancreatitis autoinmune tipo 1 y 2; mantención en dosis baja en tipo 1 de alto riesgo.",
+   "dos": "<b>0,6–1 mg/kg/día</b> (habitualmente 30–40 mg) por 2–4 semanas; descenso de 5 mg cada 1–2 semanas (total ≈ 12 semanas). Mantención 2,5–5 mg/día hasta 3 años en tipo 1 seleccionado.",
+   "aj": "Diabetes: ajustar hipoglicemiantes.",
+   "mon": "Respuesta a 2–4 semanas: clínica, bilirrubina, imagen, IgG4. Sin respuesta → replantear el diagnóstico.",
+   "ea": "Hiperglicemia, osteoporosis, infecciones, psiquiátricos.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "Consenso internacional 2017",
+   "lin": "1.ª línea de inducción.",
+   "resp": "Respuesta en 2–4 semanas; recaída 30–50 % en tipo 1.",
+   "plan": [
+    [
+     "Inicio",
+     "Descartar cáncer; calcio + vitamina D; glicemia"
+    ],
+    [
+     "2–4 semanas",
+     "Imagen, bilirrubina, IgG4"
+    ],
+    [
+     "Descenso",
+     "5 mg cada 1–2 semanas"
+    ],
+    [
+     "Recaída",
+     "Repetir corticoides y sumar ahorrador"
+    ]
+   ]
+  },
+  {
+   "id": "rituximab",
+   "n": "Rituximab",
+   "g": "aip",
+   "cl": "Anti-CD20: depleción de linfocitos B.",
+   "ind": "Recaída o dependencia de corticoides en pancreatitis autoinmune tipo 1 y enfermedad IgG4; inducción si los corticoides están contraindicados.",
+   "dos": "1 g EV × 2 separados por 15 días (o 375 mg/m² semanal × 4). Mantención: 1 g cada 6 meses en seleccionados.",
+   "aj": "—",
+   "mon": "Serología VHB antes (reactivación); IgG; infecciones.",
+   "ea": "Reacciones a la infusión, infecciones, hipogammaglobulinemia, reactivación de VHB.",
+   "cob": [
+    "ver"
+   ],
+   "ch": "Disponible; sin cobertura específica para esta indicación (gestión institucional).",
+   "ev": "Consenso internacional 2017",
+   "lin": "2.ª línea (recaída o dependencia).",
+   "resp": "Respuesta en semanas; reduce recaídas.",
+   "plan": [
+    [
+     "Antes",
+     "VHB (HBsAg, anti-HBc), vacunas, IgG basal"
+    ],
+    [
+     "Infusión",
+     "Premedicación"
+    ],
+    [
+     "Cada 6 meses",
+     "Evaluar mantención"
+    ]
+   ]
+  },
+  {
+   "id": "azatioprina",
+   "n": "Azatioprina",
+   "g": "aip",
+   "cl": "Antimetabolito purínico.",
+   "ind": "Ahorrador de corticoides en pancreatitis autoinmune tipo 1.",
+   "dos": "2–2,5 mg/kg/día (iniciar 50 mg/día).",
+   "aj": "Medir TPMT o NUDT15 si está disponible.",
+   "mon": "Hemograma y transaminasas cada 2 semanas el primer mes, luego cada 3 meses.",
+   "ea": "Mielosupresión, hepatotoxicidad, <b>pancreatitis</b> (paradójica), linfoma.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "Consenso internacional 2017"
+  },
+  {
+   "id": "micofenolato",
+   "n": "Micofenolato",
+   "g": "aip",
+   "cl": "Inhibidor de la IMPDH.",
+   "ind": "Ahorrador de corticoides alternativo.",
+   "dos": "1–2 g/día en dos dosis.",
+   "aj": "—",
+   "mon": "Hemograma.",
+   "ea": "Diarrea, leucopenia, teratogenia.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "—"
+  },
+  {
+   "id": "inebilizumab",
+   "n": "Inebilizumab",
+   "g": "aip",
+   "cl": "Anti-CD19: depleción de linfocitos B y plasmablastos.",
+   "ind": "Enfermedad relacionada con IgG4 con recaídas (incluida la pancreatitis tipo 1).",
+   "dos": "300 mg EV días 1 y 15, luego cada 6 meses.",
+   "aj": "—",
+   "mon": "Infecciones, IgG.",
+   "ea": "Infecciones, reacciones a la infusión.",
+   "cob": [
+    "nd"
+   ],
+   "ch": "Aprobado por la FDA (2025); no disponible de forma habitual en Chile.",
+   "ev": "MITIGATE (NEJM 2025)"
+  },
+  {
+   "id": "mfolfirinox",
+   "n": "FOLFIRINOX / mFOLFIRINOX",
+   "g": "pdac",
+   "cl": "Oxaliplatino + irinotecán + leucovorina + 5-fluorouracilo.",
+   "ind": "<b>Adyuvancia</b> tras resección (mFOLFIRINOX, 6 meses); <b>neoadyuvancia</b> en limítrofe; <b>1.ª línea metastásica</b> con ECOG 0–1.",
+   "dos": "<b>mFOLFIRINOX</b>: oxaliplatino 85 mg/m², irinotecán 150 mg/m², leucovorina 400 mg/m², 5-FU 2.400 mg/m² en 46 h (sin bolo), cada 14 días × 12 ciclos.<br><b>FOLFIRINOX</b> (metastásico): irinotecán 180 mg/m² y bolo de 5-FU 400 mg/m².",
+   "aj": "Bilirrubina elevada: drenar antes; UGT1A1*28 homocigoto: reducir irinotecán.",
+   "mon": "Hemograma antes de cada ciclo; neuropatía; CA 19-9 e imagen cada 2–3 meses.",
+   "ea": "Neutropenia (G-CSF), diarrea, neuropatía, fatiga, náuseas.",
+   "cob": [
+    "onc"
+   ],
+   "ch": "Fármacos genéricos disponibles; administración en unidades de oncología.",
+   "ev": "PRODIGE 24 (NEJM 2018) · PRODIGE 4 (NEJM 2011)",
+   "lin": "1.ª línea adyuvante (resecable) y metastásica (ECOG 0–1).",
+   "resp": "Adyuvante: sobrevida mediana 54 vs 35 meses frente a gemcitabina. Metastásico: 11,1 vs 6,8 meses."
+  },
+  {
+   "id": "gemnab",
+   "n": "Gemcitabina + nab-paclitaxel",
+   "g": "pdac",
+   "cl": "Antimetabolito + taxano unido a albúmina.",
+   "ind": "1.ª línea metastásica (alternativa a FOLFIRINOX, ECOG 0–2 seleccionado); neoadyuvancia; 2.ª línea tras FOLFIRINOX.",
+   "dos": "Nab-paclitaxel 125 mg/m² + gemcitabina 1.000 mg/m² días 1, 8 y 15 cada 28 días.",
+   "aj": "Ajustar por neuropatía y citopenias.",
+   "mon": "Hemograma semanal; neuropatía.",
+   "ea": "Neutropenia, neuropatía, fatiga, alopecia.",
+   "cob": [
+    "onc"
+   ],
+   "ch": "Nab-paclitaxel: verificar disponibilidad y costo.",
+   "ev": "MPACT (NEJM 2013)"
+  },
+  {
+   "id": "nalirifox",
+   "n": "NALIRIFOX",
+   "g": "pdac",
+   "cl": "Irinotecán liposomal + oxaliplatino + leucovorina + 5-FU.",
+   "ind": "1.ª línea metastásica con ECOG 0–1.",
+   "dos": "Irinotecán liposomal 50 mg/m², oxaliplatino 60 mg/m², leucovorina 400 mg/m², 5-FU 2.400 mg/m² en 46 h, cada 14 días.",
+   "aj": "Igual que FOLFIRINOX.",
+   "mon": "Igual que FOLFIRINOX.",
+   "ea": "Diarrea, neutropenia, náuseas, hipokalemia.",
+   "cob": [
+    "onc",
+    "ver"
+   ],
+   "ch": "Irinotecán liposomal: disponibilidad y costo por verificar.",
+   "ev": "NAPOLI-3 (Lancet 2023)"
+  },
+  {
+   "id": "gemcape",
+   "n": "Gemcitabina + capecitabina",
+   "g": "pdac",
+   "cl": "Antimetabolitos.",
+   "ind": "Adyuvancia en quien no tolera mFOLFIRINOX.",
+   "dos": "Gemcitabina 1.000 mg/m² días 1, 8, 15 + capecitabina 1.660 mg/m²/día días 1–21, cada 28 días × 6 ciclos.",
+   "aj": "Capecitabina: ajuste renal; DPD deficiente: evitar.",
+   "mon": "Hemograma; síndrome mano-pie.",
+   "ea": "Citopenias, síndrome mano-pie, diarrea.",
+   "cob": [
+    "onc"
+   ],
+   "ch": "Disponibles.",
+   "ev": "ESPAC-4 (Lancet 2017)"
+  },
+  {
+   "id": "nalirifu",
+   "n": "Irinotecán liposomal + 5-FU/leucovorina",
+   "g": "pdac",
+   "cl": "Topoisomerasa I liposomal + fluoropirimidina.",
+   "ind": "2.ª línea tras gemcitabina.",
+   "dos": "Irinotecán liposomal 70 mg/m² + leucovorina 400 mg/m² + 5-FU 2.400 mg/m² en 46 h, cada 14 días.",
+   "aj": "UGT1A1*28 homocigoto: 50 mg/m².",
+   "mon": "Hemograma.",
+   "ea": "Diarrea, neutropenia.",
+   "cob": [
+    "onc",
+    "ver"
+   ],
+   "ch": "Disponibilidad por verificar.",
+   "ev": "NAPOLI-1 (Lancet 2016)"
+  },
+  {
+   "id": "olaparib",
+   "n": "Olaparib",
+   "g": "pdac",
+   "cl": "Inhibidor de PARP.",
+   "ind": "Mantención en adenocarcinoma metastásico con mutación germinal de BRCA1/2 sin progresión tras ≥ 16 semanas de platino.",
+   "dos": "300 mg VO cada 12 h.",
+   "aj": "ClCr 31–50: 200 mg cada 12 h; evitar inhibidores fuertes de CYP3A.",
+   "mon": "Hemograma mensual (síndrome mielodisplásico raro).",
+   "ea": "Anemia, náuseas, fatiga.",
+   "cob": [
+    "onc"
+   ],
+   "ch": "Registrado en Chile; acceso por arsenal oncológico o seguro.",
+   "ev": "POLO (NEJM 2019): SLP 7,4 vs 3,8 meses; sin diferencia de sobrevida global"
+  },
+  {
+   "id": "daraxonrasib",
+   "n": "Daraxonrasib",
+   "g": "pdac",
+   "cl": "Inhibidor oral multi-selectivo de RAS en estado activo (RAS-ON).",
+   "ind": "2.ª línea en adenocarcinoma metastásico tras una línea de quimioterapia (RAS mutado o nativo). NCCN v4.2026: opción preferida con buen estado funcional.",
+   "dos": "300 mg VO una vez al día.",
+   "aj": "Reducción de dosis por rash o estomatitis.",
+   "mon": "Piel, mucosas, función respiratoria (neumonitis).",
+   "ea": "Rash, estomatitis, náuseas, diarrea; un caso de neumonitis fatal en el ensayo.",
+   "cob": [
+    "nd"
+   ],
+   "ch": "En revisión regulatoria (FDA) a diciembre 2026; uso expandido o estudios clínicos.",
+   "ev": "RASolute 302 (NEJM 2026): SG 13,2 vs 6,6 meses, HR 0,40",
+   "lin": "2.ª línea preferida (NCCN v4.2026).",
+   "resp": "Respuesta objetiva ≈ 33 %; SLP 7,3 meses."
+  },
+  {
+   "id": "pembrolizumab",
+   "n": "Pembrolizumab",
+   "g": "pdac",
+   "cl": "Anti-PD-1.",
+   "ind": "Adenocarcinoma con MSI-alta o dMMR (≈ 1 %).",
+   "dos": "200 mg EV cada 3 semanas o 400 mg cada 6 semanas.",
+   "aj": "—",
+   "mon": "Tiroides, transaminasas, glicemia (efectos inmunomediados).",
+   "ea": "Colitis, hepatitis, tiroiditis, neumonitis, pancreatitis inmunomediada.",
+   "cob": [
+    "onc"
+   ],
+   "ch": "Acceso por arsenal oncológico o seguro.",
+   "ev": "KEYNOTE-158"
+  },
+  {
+   "id": "morfina_oral",
+   "n": "Morfina oral (dolor oncológico)",
+   "g": "pal",
+   "cl": "Opioide fuerte.",
+   "ind": "Dolor por cáncer de páncreas (en conjunto con neurólisis celíaca).",
+   "dos": "Liberación inmediata 5–10 mg cada 4 h y rescates; convertir a liberación prolongada cada 12 h.",
+   "aj": "Falla renal: preferir fentanilo o metadona.",
+   "mon": "Constipación (laxante pautado), sedación.",
+   "ea": "Constipación, náuseas, sedación, delirium.",
+   "cob": [
+    "gpal"
+   ],
+   "ch": "GES Alivio del dolor y cuidados paliativos por cáncer avanzado.",
+   "ev": "OMS · ESMO"
+  },
+  {
+   "id": "apixaban",
+   "n": "Apixabán (TEV asociado a cáncer)",
+   "g": "pal",
+   "cl": "Inhibidor directo del factor Xa.",
+   "ind": "Tratamiento de trombosis venosa en cáncer de páncreas (alternativa a HBPM).",
+   "dos": "10 mg cada 12 h × 7 días, luego 5 mg cada 12 h.",
+   "aj": "Cautela en tumores luminales con sangrado; interacciones con inhibidores o inductores de CYP3A4/P-gp.",
+   "mon": "Hemoglobina, sangrado.",
+   "ea": "Sangrado.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "Caravaggio (NEJM 2020)"
+  },
+  {
+   "id": "octreotide_lar",
+   "n": "Octreótido LAR",
+   "g": "tne",
+   "cl": "Análogo de somatostatina de depósito.",
+   "ind": "TNE bien diferenciado avanzado con receptores positivos (antiproliferativo); control de síndromes funcionantes (VIPoma, glucagonoma).",
+   "dos": "30 mg IM cada 28 días (en síntomas, rescates con octreótido SC 100–250 µg cada 8 h).",
+   "aj": "—",
+   "mon": "Glicemia; ecografía vesicular si hay síntomas.",
+   "ea": "Colelitiasis, esteatorrea, hiperglicemia, dolor abdominal.",
+   "cob": [
+    "onc",
+    "ver"
+   ],
+   "ch": "Acceso institucional o por seguro.",
+   "ev": "PROMID (intestino medio; en páncreas, uso extrapolado y CLARINET)",
+   "lin": "1.ª línea antiproliferativa en TNE G1–G2 bajo con receptores positivos.",
+   "resp": "Estabilización; respuestas objetivas raras."
+  },
+  {
+   "id": "lanreotida",
+   "n": "Lanreotida autogel",
+   "g": "tne",
+   "cl": "Análogo de somatostatina de depósito.",
+   "ind": "TNE gastroenteropancreático no funcionante avanzado G1–G2 (Ki-67 &lt; 10 %).",
+   "dos": "120 mg SC profunda cada 28 días.",
+   "aj": "—",
+   "mon": "Igual que octreótido.",
+   "ea": "Igual que octreótido.",
+   "cob": [
+    "onc",
+    "ver"
+   ],
+   "ch": "Acceso institucional o por seguro.",
+   "ev": "CLARINET (NEJM 2014)"
+  },
+  {
+   "id": "everolimus",
+   "n": "Everolimus",
+   "g": "tne",
+   "cl": "Inhibidor de mTOR.",
+   "ind": "TNE pancreático avanzado en progresión.",
+   "dos": "10 mg VO al día.",
+   "aj": "Hepatopatía: reducir.",
+   "mon": "Glicemia, lípidos, función pulmonar (neumonitis).",
+   "ea": "Estomatitis, hiperglicemia, neumonitis, infecciones.",
+   "cob": [
+    "onc"
+   ],
+   "ch": "Acceso por arsenal oncológico o seguro.",
+   "ev": "RADIANT-3 (NEJM 2011)"
+  },
+  {
+   "id": "sunitinib",
+   "n": "Sunitinib",
+   "g": "tne",
+   "cl": "Inhibidor multiquinasa (VEGFR, PDGFR).",
+   "ind": "TNE pancreático avanzado en progresión.",
+   "dos": "37,5 mg VO al día continuo.",
+   "aj": "—",
+   "mon": "Presión arterial, TSH, hemograma.",
+   "ea": "Hipertensión, diarrea, síndrome mano-pie, hipotiroidismo.",
+   "cob": [
+    "onc"
+   ],
+   "ch": "Acceso por arsenal oncológico o seguro.",
+   "ev": "Raymond (NEJM 2011)"
+  },
+  {
+   "id": "captem",
+   "n": "Capecitabina + temozolomida (CAPTEM)",
+   "g": "tne",
+   "cl": "Fluoropirimidina + alquilante.",
+   "ind": "TNE pancreático avanzado G2–G3, con volumen tumoral alto o sintomático.",
+   "dos": "Capecitabina 750 mg/m² cada 12 h días 1–14 + temozolomida 200 mg/m²/día días 10–14, cada 28 días.",
+   "aj": "Ajuste renal de capecitabina; DPD.",
+   "mon": "Hemograma (linfopenia: profilaxis de <i>Pneumocystis</i>).",
+   "ea": "Citopenias, náuseas, linfopenia.",
+   "cob": [
+    "onc"
+   ],
+   "ch": "Disponibles.",
+   "ev": "E2211 (J Clin Oncol 2023)"
+  },
+  {
+   "id": "lutecio",
+   "n": "¹⁷⁷Lu-DOTATATE",
+   "g": "tne",
+   "cl": "Terapia con radioligando dirigida a receptores de somatostatina.",
+   "ind": "TNE bien diferenciado avanzado con alta expresión de receptores (PET-DOTATATE); primera línea en G2–G3 (NETTER-2).",
+   "dos": "7,4 GBq EV cada 8 semanas × 4 dosis, con aminoácidos nefroprotectores.",
+   "aj": "Función renal y médula ósea.",
+   "mon": "Hemograma, creatinina.",
+   "ea": "Náuseas, citopenias, toxicidad renal; síndrome mielodisplásico raro.",
+   "cob": [
+    "ver"
+   ],
+   "ch": "Disponible en pocos centros de medicina nuclear.",
+   "ev": "NETTER-2 (Lancet 2024)"
+  },
+  {
+   "id": "diazoxido",
+   "n": "Diazóxido",
+   "g": "tne",
+   "cl": "Abre canales de potasio de la célula β: inhibe la secreción de insulina.",
+   "ind": "Control de hipoglicemias por insulinoma mientras se localiza o si no es resecable.",
+   "dos": "50–100 mg cada 8–12 h; hasta 3–8 mg/kg/día.",
+   "aj": "—",
+   "mon": "Glicemia, edema.",
+   "ea": "Retención de sodio y edema, hirsutismo, náuseas.",
+   "cob": [
+    "ver"
+   ],
+   "ch": "Disponibilidad por verificar.",
+   "ev": "ENETS 2023 (funcionantes)"
+  },
+  {
+   "id": "ibp_zes",
+   "n": "IBP en dosis alta (gastrinoma)",
+   "g": "tne",
+   "cl": "Inhibición de la bomba de protones.",
+   "ind": "Síndrome de Zollinger-Ellison.",
+   "dos": "Omeprazol 60–120 mg/día en dosis divididas; titular a débito ácido &lt; 10 mEq/h.",
+   "aj": "—",
+   "mon": "Síntomas, endoscopía.",
+   "ea": "Déficit de B12, hipomagnesemia.",
+   "cob": [
+    "bol"
+   ],
+   "ch": "Disponible.",
+   "ev": "ENETS 2023 (funcionantes)"
+  }
+ ],
+ "lineas": [
+  {
+   "e": "Pancreatitis aguda: primeras 72 h",
+   "r": [
+    [
+     "Ingreso",
+     "Ringer lactato 1,5 mL/kg/h (bolo 10 mL/kg solo si hipovolemia); analgesia multimodal con opioides si hace falta",
+     "Metas a 3–24 h; sobrecarga → reducir"
+    ],
+    [
+     "24–48 h",
+     "Dieta oral baja en grasa según tolerancia",
+     "Intolerancia a las 72 h en la grave → enteral nasogástrica"
+    ],
+    [
+     "Biliar",
+     "Colecistectomía en la misma hospitalización (leve)",
+     "Colangitis → CPRE ≤ 24 h"
+    ]
+   ]
+  },
+  {
+   "e": "Pancreatitis por hipertrigliceridemia",
+   "r": [
+    [
+     "Aguda",
+     "Insulina EV 0,1–0,3 U/kg/h (+ glucosa) hasta TG &lt; 500",
+     "Refractaria o con falla orgánica en ascenso → plasmaféresis"
+    ],
+    [
+     "Alta",
+     "Fenofibrato + omega-3 + dieta + control glicémico + cero alcohol",
+     "Meta TG &lt; 500 (ideal &lt; 200) a las 4–8 semanas"
+    ],
+    [
+     "Quilomicronemia familiar",
+     "Inhibidores de APOC3",
+     "Centros especializados"
+    ]
+   ]
+  },
+  {
+   "e": "Necrosis infectada",
+   "r": [
+    [
+     "1.ª",
+     "Meropenem (o ciprofloxacino + metronidazol)",
+     "Estable → postergar hasta encapsulación"
+    ],
+    [
+     "2.ª",
+     "Drenaje endoscópico transmural (LAMS) o percutáneo",
+     "Sin mejoría en 72 h → necrosectomía"
+    ],
+    [
+     "Rescate",
+     "Necrosectomía endoscópica o videoasistida; cirugía abierta solo por complicaciones",
+     "—"
+    ]
+   ]
+  },
+  {
+   "e": "Dolor en pancreatitis crónica",
+   "r": [
+    [
+     "Base",
+     "Abstinencia de alcohol y tabaco; paracetamol",
+     "—"
+    ],
+    [
+     "1.ª",
+     "Tramadol ± pregabalina o antidepresivo",
+     "Evaluar a 3–4 semanas"
+    ],
+    [
+     "Obstructivo",
+     "Cirugía precoz (ESCAPE) o ESWL/CPRE",
+     "Sin dilatación ductal y refractario → TPIAT seleccionado"
+    ]
+   ]
+  },
+  {
+   "e": "Insuficiencia exocrina",
+   "r": [
+    [
+     "1.ª",
+     "PERT 40.000–50.000 UL/comida, 20.000–25.000/colación",
+     "Peso y síntomas a 4–8 semanas"
+    ],
+    [
+     "2.ª",
+     "Duplicar la dosis",
+     "Sin respuesta → IBP"
+    ],
+    [
+     "3.ª",
+     "Agregar IBP; buscar SIBO, celíaca, ácidos biliares",
+     "—"
+    ]
+   ]
+  },
+  {
+   "e": "Pancreatitis autoinmune tipo 1",
+   "r": [
+    [
+     "Inducción",
+     "Prednisona 0,6–1 mg/kg × 2–4 semanas, descenso a 12 semanas",
+     "Sin respuesta a 2–4 semanas → replantear (cáncer)"
+    ],
+    [
+     "Mantención (alto riesgo)",
+     "Prednisona 2,5–5 mg/día o rituximab",
+     "—"
+    ],
+    [
+     "Recaída",
+     "Rituximab (o azatioprina, micofenolato); inebilizumab",
+     "—"
+    ]
+   ]
+  },
+  {
+   "e": "Diabetes del páncreas exocrino (3c)",
+   "r": [
+    [
+     "Leve",
+     "Metformina + PERT bien dosificada",
+     "HbA1c a 3 meses"
+    ],
+    [
+     "Moderada-grave o desnutrición",
+     "Insulina basal-bolo",
+     "Educación en hipoglicemia"
+    ]
+   ]
+  },
+  {
+   "e": "Adenocarcinoma resecable o limítrofe",
+   "r": [
+    [
+     "Resecable",
+     "Cirugía + mFOLFIRINOX × 6 meses (gem-cape si no tolera)",
+     "Iniciar ≤ 12 semanas postoperatorias"
+    ],
+    [
+     "Resecable de alto riesgo",
+     "Neoadyuvancia (mFOLFIRINOX, gem-nab; PAXG en centros con experiencia)",
+     "Reevaluar a 2–3 meses"
+    ],
+    [
+     "Limítrofe",
+     "Neoadyuvancia ± radioterapia → cirugía si no progresa",
+     "Respuesta significativa → explorar aunque persista contacto vascular"
+    ]
+   ]
+  },
+  {
+   "e": "Adenocarcinoma metastásico",
+   "r": [
+    [
+     "1.ª (ECOG 0–1)",
+     "FOLFIRINOX, NALIRIFOX o gemcitabina + nab-paclitaxel; platino si BRCA/PALB2",
+     "Imagen y CA 19-9 cada 2–3 meses"
+    ],
+    [
+     "Mantención",
+     "Olaparib si BRCA germinal sin progresión tras platino",
+     "—"
+    ],
+    [
+     "2.ª",
+     "Daraxonrasib (NCCN v4.2026) o quimioterapia de la otra familia",
+     "—"
+    ],
+    [
+     "Dirigida",
+     "MSI-alta: pembrolizumab; NTRK, NRG1, BRAF, KRAS G12C, HER2 según NGS",
+     "—"
+    ]
+   ]
+  },
+  {
+   "e": "TNE pancreático avanzado",
+   "r": [
+    [
+     "1.ª (G1–G2 bajo)",
+     "Análogo de somatostatina (octreótido LAR o lanreotida)",
+     "Imagen cada 3–6 meses"
+    ],
+    [
+     "1.ª (G2 alto–G3, receptores altos)",
+     "¹⁷⁷Lu-DOTATATE (NETTER-2)",
+     "—"
+    ],
+    [
+     "Progresión",
+     "Everolimus, sunitinib, CAPTEM, radioligando, cabozantinib; terapias hepáticas",
+     "Comité de TNE"
+    ]
+   ]
+  }
+ ]
+}

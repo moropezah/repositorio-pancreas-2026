@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Dr. Moisés Oropeza">
+<meta name="description" content="Calculadoras de páncreas: BISAP, SIRS, HAPS, Marshall, Atlanta 2012, Ranson, CTSI, fluidos WATERFALL, hipertrigliceridemia, post-CPRE, Rosemont, Cambridge, TIGAR-O, PERT, ICDC, Kyoto 2024, líquido de quiste, resecabilidad NCCN, TNM, ENDPAC, CAPS y grado OMS.">
+<meta name="theme-color" content="#0d4d4a">
+<title>Calculadoras Páncreas</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f3f6f5; --panel:#ffffff; --panel-2:#e9f0ee; --fg:#15232a; --fg-2:#3e5059;
+  --fg-3:#6b7d84; --line:#d3dfdb; --line-2:#b9cac5;
+  --marino:#0d4d4a; --marino-2:#17706a; --acento:#c4513a;
+  --verde:#2b7a4b; --rojo:#a12d28; --ambar:#94650f;
+  --sh:0 1px 2px rgba(28,37,48,.06),0 4px 14px rgba(28,37,48,.05);
+  --r:12px;
+  --ff-s:"Fraunces",Georgia,serif;
+  --ff-b:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --ff-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1615; --panel:#152120; --panel-2:#1d2b29; --fg:#e3ecea; --fg-2:#adc0bc;
+  --fg-3:#849893; --line:#253836; --line-2:#365048;
+  --marino:#7fd0c5; --marino-2:#a5e1d9; --acento:#f09a80;
+  --verde:#72c99a; --rojo:#ee8d86; --ambar:#e0b862;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e1615; --panel:#152120; --panel-2:#1d2b29; --fg:#e3ecea; --fg-2:#adc0bc;
+  --fg-3:#849893; --line:#253836; --line-2:#365048;
+  --marino:#7fd0c5; --marino-2:#a5e1d9; --acento:#f09a80;
+  --verde:#72c99a; --rojo:#ee8d86; --ambar:#e0b862;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ff-b);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--ff-s);font-weight:700;color:var(--fg);text-decoration:none;white-space:nowrap}
+.dot{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--marino),var(--acento));display:grid;place-items:center;color:var(--bg);font:700 .6rem var(--ff-b)}
+.top a.back{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--fg-2);text-decoration:none;padding:6px 10px;border-radius:7px}
+.top a.back:hover{background:var(--panel-2)}
+.tema{background:none;border:1px solid var(--line-2);color:var(--fg-2);border-radius:7px;width:30px;height:30px;cursor:pointer}
+.lay{max-width:1180px;margin:0 auto;padding:22px 20px 80px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+nav.side{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+nav.side input{width:100%;padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.85rem;margin-bottom:10px}
+nav.side h6{margin:14px 0 4px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acento)}
+nav.side a{display:block;padding:5px 9px;border-radius:7px;color:var(--fg-2);text-decoration:none;font-size:.86rem}
+nav.side a:hover{background:var(--panel-2)}
+nav.side a[aria-current="true"]{background:var(--marino);color:var(--bg);font-weight:600}
+.selm{display:none}
+h1{font-family:var(--ff-s);font-size:clamp(1.5rem,3.6vw,2rem);margin:0 0 4px;letter-spacing:-.02em}
+.desc{color:var(--fg-2);margin:0 0 18px;max-width:72ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 18px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,.f .lb{font-size:.78rem;font-weight:600;color:var(--fg-2)}
+.f .u{font-weight:500;color:var(--fg-3)}
+.f input.num{font-variant-numeric:tabular-nums}
+.f input[type=text],.f select{width:100%;padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.95rem}
+.f input:focus,.f select:focus{outline:2px solid var(--marino-2);outline-offset:1px}
+.f.chk{flex-direction:row;align-items:center;gap:8px}
+.f.chk input{width:18px;height:18px;accent-color:var(--marino)}
+.f.chk label{font-weight:500;color:var(--fg)}
+.f.full{grid-column:1/-1}
+.res{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.vals{display:flex;gap:12px;flex-wrap:wrap}
+.val{background:var(--panel-2);border-radius:10px;padding:10px 14px;min-width:120px}
+.val small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.val b{font-family:var(--ff-s);font-size:1.7rem;line-height:1.15;color:var(--marino)}
+.val.ok b{color:var(--verde)}.val.mid b{color:var(--ambar)}.val.bad b{color:var(--rojo)}
+.interp{margin-top:12px;color:var(--fg-2);font-size:.93rem}
+.interp b{color:var(--fg)}
+.interp table{border-collapse:collapse;width:100%;margin-top:8px;font-size:.86rem}
+.interp td,.interp th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.interp th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3)}
+.si{color:var(--verde);font-weight:700}.no{color:var(--rojo);font-weight:700}
+.falta{color:var(--fg-3);font-size:.88rem;margin-top:16px}
+.ref{font-size:.76rem;color:var(--fg-3);margin-top:16px;font-style:italic}
+.uso{display:inline-flex;align-items:center;gap:6px;font:700 .66rem var(--ff-b);letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid currentColor;margin:0 0 10px}
+.uso.r{color:var(--verde)}.uso.s{color:var(--acento)}.uso.x{color:var(--fg-3)}
+.uso span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
+nav.side a i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+i.r{background:var(--verde)}i.s{background:var(--acento)}i.x{background:var(--line-2)}
+.ficha{background:var(--panel-2);border-radius:10px;padding:12px 16px;margin:0 0 16px;max-width:860px}
+.ficha summary{cursor:pointer;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-2)}
+.ficha dl{margin:8px 0 0;display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:.9rem}
+.ficha dt{font-weight:700;color:var(--acento);font-size:.78rem;padding-top:2px}
+.ficha dd{margin:0;color:var(--fg-2)}.ficha dd b{color:var(--fg)}
+.ejs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
+.ejs small{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-right:4px}
+.ejs button{border:1px solid var(--line-2);background:var(--bg);color:var(--fg-2);border-radius:99px;padding:5px 12px;font:600 .8rem var(--ff-b);cursor:pointer}
+.ejs button:hover{border-color:var(--marino-2);color:var(--marino-2)}
+.ejs button[aria-pressed="true"]{background:var(--marino);border-color:var(--marino);color:var(--bg)}
+.ejs button.lim{margin-left:auto;border-style:dashed}
+.esc{margin-top:14px}
+.esc h4{margin:0 0 4px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3)}
+.esc table{border-collapse:collapse;width:100%;font-size:.86rem}
+.esc td,.esc th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.esc th{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3)}
+.esc tr.on td{background:color-mix(in srgb,var(--marino-2) 14%,transparent);color:var(--fg);font-weight:600}
+.esc tr.on td:first-child{box-shadow:inset 3px 0 0 var(--marino-2)}
+.cur table{border-collapse:collapse;width:100%;font-size:.87rem;background:var(--panel)}
+.cur td,.cur th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cur th{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3);background:var(--panel-2)}
+.cur td a{color:var(--marino-2);font-weight:600;text-decoration:none}
+.cur h2{font-family:var(--ff-s);font-size:1.15rem;margin:24px 0 8px}
+.cur .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.cur ul{color:var(--fg-2);font-size:.92rem;padding-left:20px}
+nav.side a.curl{font-weight:700;color:var(--acento);border:1px dashed var(--line-2);margin-bottom:6px}
+nav.side a.curl[aria-current="true"]{color:var(--bg)}
+.ley{font-size:.72rem;color:var(--fg-3);margin:0 0 4px 2px}.ley i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 0 8px}.ley i:first-child{margin-left:0}
+@media (max-width:600px){.ficha dl{grid-template-columns:1fr;gap:2px}.ficha dd{margin-bottom:6px}.ejs button.lim{margin-left:0}}
+@media (max-width:820px){
+  .lay{grid-template-columns:1fr;padding:14px 16px 80px;gap:12px}
+  nav.side{display:none}
+  .selm{display:block;width:100%;padding:9px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--fg);font:600 .95rem var(--ff-b)}
+  .grid{grid-template-columns:1fr 1fr}
+  .card{padding:16px}
+}
+@media (max-width:440px){.grid{grid-template-columns:1fr}.brand span{display:none}}
+</style>
+<link rel="stylesheet" href="../buscador.css">
+<script src="../buscador.js" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.Buscador)Buscador.prefer="c";});</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../"><span class="dot">PAN</span><span>Calculadoras · Páncreas 2026</span></a>
+  <a class="back" href="../">← Repositorio</a>
+  <button class="tema" id="tema" type="button" aria-label="Cambiar tema">◐</button>
+</div></header>
+<div class="lay">
+  <nav class="side" id="side" aria-label="Calculadoras"></nav>
+  <main>
+    <select class="selm" id="selm" aria-label="Elegir calculadora"></select>
+    <div id="calc"></div>
+  </main>
+</div>
+
+<script>
+/* ===================== utilidades ===================== */
+const ln=Math.log, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
+const fmt=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const n=(name,label,unit,ex)=>({t:'n',id:name,l:label,u:unit,ex});
+const s=(name,label,opts)=>({t:'s',id:name,l:label,o:opts});
+const c=(name,label)=>({t:'c',id:name,l:label});
+const tx=(name,label,ex)=>({t:'t',id:name,l:label,ex});
+function need(v,keys){return keys.every(k=>v[k]!==null&&v[k]!==''&&!Number.isNaN(v[k]));}
+function V(k,val,cls){return {k,v:val,cls}}
+
+/* ===================== calculadoras ===================== */
+const CALCS=[
+/* ---------- pancreatitis aguda ---------- */
+{id:'bisap',g:'Pancreatitis aguda',t:'BISAP',d:'Riesgo de mortalidad hospitalaria en las primeras 24 h (Bedside Index for Severity in Acute Pancreatitis).',
+ i:[c('bun','BUN > 25 mg/dL (urea > 53,5 mg/dL)'),c('men','Compromiso de conciencia (Glasgow < 15)'),c('sirs','SIRS: ≥ 2 criterios'),c('age','Edad > 60 años'),c('pe','Derrame pleural en la imagen')],
+ f(v){const p=['bun','men','sirs','age','pe'].filter(k=>v[k]).length; const m=['0,1 %','0,4 %','1,6 %','3,6 %','7,4 %','9,5 %'][p];
+  return {vals:[V('BISAP',p,p<=1?'ok':p===2?'mid':'bad'),V('Mortalidad',m,p<=1?'ok':p===2?'mid':'bad')],
+   txt:p>=3?'<b>≥ 3: riesgo alto</b> de mortalidad y de falla orgánica. Considerar UPC o intermedio, reposición guiada por metas y reevaluación a las 6, 12 y 24 h.':'Riesgo bajo de muerte; el VPN es bueno, pero la evolución puede cambiar: reevaluar BUN, hematocrito y SIRS a las 24–48 h.'}},
+ ref:'Wu BU et al. Gut 2008;57:1698-703 · Singh VK et al. Am J Gastroenterol 2009;104:966-71.'},
+
+{id:'sirs',g:'Pancreatitis aguda',t:'SIRS',d:'Síndrome de respuesta inflamatoria sistémica; su persistencia > 48 h predice falla orgánica.',
+ i:[n('t','Temperatura','°C','38.3'),n('fc','Frecuencia cardíaca','lpm','104'),n('fr','Frecuencia respiratoria','rpm','22'),n('pco2','PaCO₂ (opcional)','mmHg',''),n('wbc','Leucocitos','×10³/µL','13.5'),c('band','Baciliformes > 10 %'),c('pers','Persiste más de 48 h')],
+ f(v){if(!need(v,['t','fc','fr','wbc']))return null;
+  const k=[(v.t>38||v.t<36),v.fc>90,(v.fr>20||(v.pco2!==null&&v.pco2<32)),(v.wbc>12||v.wbc<4||v.band)].filter(Boolean).length; const s=k>=2;
+  return {vals:[V('Criterios',k+' de 4',s?'bad':'ok'),V('SIRS',s?(v.pers?'Persistente':'Presente'):'Ausente',s?(v.pers?'bad':'mid'):'ok')],
+   txt:s?(v.pers?'<b>SIRS persistente (&gt; 48 h)</b>: se asocia a falla orgánica y mortalidad. Manejo en unidad de mayor complejidad.':'SIRS al ingreso: marcador de riesgo; lo que más pesa es si persiste a las 48 h.'):'Sin SIRS: buen valor predictivo negativo para evolución grave.'}},
+ ref:'Singh VK et al. Clin Gastroenterol Hepatol 2009;7:1247-51 · Mofidi R et al. Br J Surg 2006;93:738-44.'},
+
+{id:'haps',g:'Pancreatitis aguda',t:'HAPS (pancreatitis inofensiva)',d:'Identifica al ingreso, en 30 minutos, un curso no grave (Harmless Acute Pancreatitis Score).',
+ i:[c('per','Sin signos peritoneales (rebote o defensa)'),n('hct','Hematocrito','%','41'),s('sex','Sexo',[['m','Hombre'],['f','Mujer']]),n('cr','Creatinina','mg/dL','0.9')],
+ f(v){if(!need(v,['hct','cr']))return null; const hn=v.sex==='f'?v.hct<39.6:v.hct<43; const ok=v.per&&hn&&v.cr<=2;
+  return {vals:[V('HAPS',ok?'Positivo':'Negativo',ok?'ok':'mid')],
+   txt:ok?'<b>Curso no grave probable</b> (VPP ≈ 98 %): candidato a sala básica.':'No cumple los tres criterios: no permite descartar evolución grave; estratificar con SIRS/BISAP y reevaluar.'+(!hn?' Hematocrito sobre el corte ('+(v.sex==='f'?'39,6':'43')+' %).':'')+(v.cr>2?' Creatinina &gt; 2 mg/dL.':'')+(!v.per?' Hay signos peritoneales.':'')}},
+ ref:'Lankisch PG et al. Clin Gastroenterol Hepatol 2009;7:702-5.'},
+
+{id:'marshall',g:'Pancreatitis aguda',t:'Marshall modificado (falla orgánica)',d:'Define falla orgánica (≥ 2 puntos en un sistema) para Atlanta 2012.',
+ i:[n('pf','PaO₂/FiO₂','','280'),n('cr','Creatinina','mg/dL','1.6'),
+    s('cv','Sistema cardiovascular',[['0','PAS > 90 mmHg'],['1','PAS < 90, responde a fluidos'],['2','PAS < 90, no responde a fluidos'],['3','pH < 7,3'],['4','pH < 7,2']]),
+    s('dur','Duración de la falla (si la hay)',[['n','—'],['t','< 48 h'],['p','> 48 h']])],
+ f(v){if(!need(v,['pf','cr']))return null;
+  const r=v.pf>400?0:v.pf>300?1:v.pf>200?2:v.pf>100?3:4, k=v.cr<1.4?0:v.cr<1.9?1:v.cr<=3.6?2:v.cr<=4.9?3:4, cv=+v.cv;
+  const fo=[r,k,cv].some(x=>x>=2), ns=[r,k,cv].filter(x=>x>=2).length;
+  let at=''; if(fo) at=v.dur==='p'?'<b>Falla persistente → Atlanta grave.</b>':v.dur==='t'?'Falla transitoria → Atlanta al menos moderadamente grave.':'Indique la duración: &lt; 48 h transitoria, &gt; 48 h persistente.';
+  return {vals:[V('Respiratorio',r,r>=2?'bad':r?'mid':'ok'),V('Renal',k,k>=2?'bad':k?'mid':'ok'),V('Cardiovascular',cv,cv>=2?'bad':cv?'mid':'ok'),V('Falla orgánica',fo?(ns>1?'Múltiple':'Sí'):'No',fo?'bad':'ok')],
+   txt:(fo?'Falla de '+ns+' sistema(s). ':'Sin falla orgánica. ')+at}},
+ ref:'Marshall JC et al. Crit Care Med 1995;23:1638-52 · Banks PA et al. Gut 2013;62:102-11.'},
+
+{id:'atlanta',g:'Pancreatitis aguda',t:'Atlanta 2012 y clasificación por determinantes',d:'Grado definitivo de gravedad (se asigna una vez conocida la duración de la falla orgánica).',
+ i:[s('fo','Falla orgánica (Marshall ≥ 2)',[['no','No'],['t','Transitoria (< 48 h)'],['p','Persistente (> 48 h)']]),
+    c('loc','Complicación local (colección aguda, necrosis, pseudoquiste, WON, trombosis esplácnica, obstrucción)'),
+    c('sis','Complicación sistémica: descompensación de una comorbilidad'),c('nec','Necrosis (pancreática o peripancreática)'),c('inf','Necrosis infectada')],
+ f(v){const at=v.fo==='p'?'Grave':(v.fo==='t'||v.loc||v.sis||v.nec||v.inf)?'Moderadamente grave':'Leve';
+  const dbc=(v.inf&&v.fo==='p')?'Crítica':(v.inf||v.fo==='p')?'Grave':(v.nec||v.fo==='t')?'Moderada':'Leve';
+  const cl=x=>x==='Leve'?'ok':x==='Moderada'||x==='Moderadamente grave'?'mid':'bad';
+  return {vals:[V('Atlanta 2012',at,cl(at)),V('DBC',dbc,cl(dbc))],
+   txt:{'Leve':'Sin falla ni complicaciones: alta habitual en 3–5 días; colecistectomía en la misma hospitalización si es biliar.','Moderadamente grave':'Morbilidad relevante con mortalidad baja. Vigilar colecciones; diferir colecistectomía si hay colecciones.','Grave':'Mortalidad ≈ 15–30 %, mayor con necrosis infectada. Manejo en UPC.'}[at]+(v.inf?' Necrosis infectada: antibióticos y step-up (postergar el drenaje si está estable).':'')}},
+ ref:'Banks PA et al. Gut 2013;62:102-11 · Dellinger EP et al. Ann Surg 2012;256:875-80.'},
+
+{id:'ranson',g:'Pancreatitis aguda',t:'Ranson',d:'Puntaje clásico de gravedad: 5 criterios al ingreso y 6 a las 48 h, con cortes distintos para la causa biliar.',
+ i:[s('et','Etiología',[['nb','No biliar'],['b','Biliar']]),n('age','Edad','años','62'),n('wbc','Leucocitos','×10³/µL','17'),n('glu','Glicemia','mg/dL','210'),n('ldh','LDH','U/L','380'),n('ast','AST','U/L','260'),
+    c('hct','48 h: caída del hematocrito > 10 puntos'),c('bun','48 h: aumento del BUN > 5 mg/dL (biliar > 2)'),c('ca','48 h: calcio < 8 mg/dL'),c('po2','48 h: PaO₂ < 60 mmHg (solo no biliar)'),c('be','48 h: déficit de base > 4 mEq/L (biliar > 5)'),c('liq','48 h: secuestro de líquido > 6 L (biliar > 4)')],
+ f(v){if(!need(v,['age','wbc','glu','ldh','ast']))return null; const b=v.et==='b';
+  const ing=[v.age>(b?70:55),v.wbc>(b?18:16),v.glu>(b?220:200),v.ldh>(b?400:350),v.ast>250].filter(Boolean).length;
+  const d48=[v.hct,v.bun,v.ca,(!b&&v.po2),v.be,v.liq].filter(Boolean).length, p=ing+d48;
+  const m=p<=2?'≈ 1 %':p<=4?'≈ 15 %':p<=6?'≈ 40 %':'≈ 100 % (series históricas)';
+  return {vals:[V('Ingreso',ing),V('48 h',d48),V('Total',p,p<3?'ok':p<5?'mid':'bad'),V('Mortalidad',m,p<3?'ok':p<5?'mid':'bad')],
+   txt:'≥ 3 = pancreatitis grave predicha. Requiere 48 h para completarse; hoy es de referencia (BISAP, SIRS y la evolución de BUN y hematocrito son más prácticos).'}},
+ ref:'Ranson JH et al. Surg Gynecol Obstet 1974;139:69-81 · Ranson JH. Am J Gastroenterol 1982;77:633-8 (biliar).'},
+
+{id:'ctsi',g:'Pancreatitis aguda',t:'Índice de gravedad por TC (Balthazar y Mortele)',d:'Gravedad morfológica en TC con contraste a las 72–96 h: CTSI de Balthazar y CTSI modificado de Mortele.',
+ i:[s('bal','Grado de Balthazar',[['0','A: páncreas normal'],['1','B: aumento focal o difuso'],['2','C: inflamación de la grasa peripancreática'],['3','D: una colección'],['4','E: ≥ 2 colecciones o gas']]),
+    s('nec','Necrosis del parénquima',[['0','Sin necrosis'],['1','≤ 30 %'],['2','30–50 %'],['3','> 50 %']]),
+    c('ext','Complicación extrapancreática (derrame pleural, ascitis, vascular, parenquimatosa o digestiva)')],
+ f(v){const nb=[0,2,4,6][+v.nec], ctsi=+v.bal+nb;
+  const infl=+v.bal===0?0:+v.bal<=2?2:4, nm=+v.nec===0?0:+v.nec===1?2:4, mod=infl+nm+(v.ext?2:0);
+  const cb=ctsi<=3?'ok':ctsi<=6?'mid':'bad', cm=mod<=2?'ok':mod<=6?'mid':'bad';
+  return {vals:[V('CTSI Balthazar',ctsi+' / 10',cb),V('CTSI modificado',mod+' / 10',cm),V('Gravedad (Mortele)',mod<=2?'Leve':mod<=6?'Moderada':'Grave',cm)],
+   txt:'Balthazar: 0–3 mortalidad ≈ 3 % · 4–6 ≈ 6 % · 7–10 ≈ 17 %. Mortele: 0–2 leve · 4–6 moderada · 8–10 grave. La TC precoz (&lt; 72 h) subestima la necrosis; la clasificación clínica oficial es Atlanta.'}},
+ ref:'Balthazar EJ et al. Radiology 1990;174:331-6 · Mortele KJ et al. AJR 2004;183:1261-5.'},
+
+{id:'fluidos',g:'Pancreatitis aguda',t:'Fluidos según WATERFALL',d:'Reposición moderada y guiada por metas con Ringer lactato (WATERFALL, ACG 2024, IAP 2025).',
+ i:[n('peso','Peso','kg','70'),c('hipo','Hipovolemia clínica (taquicardia, hipotensión, hematocrito o BUN altos, oliguria)'),c('com','Insuficiencia cardíaca, ERC avanzada o cirrosis')],
+ f(v){if(!need(v,['peso']))return null; const bo=v.hipo?Math.round(v.peso*10/50)*50:0, ma=Math.round(v.peso*1.5/5)*5;
+  return {vals:[V('Bolo',bo?bo+' mL':'No',bo?'mid':'ok'),V('Mantención',ma+' mL/h'),V('24 h aprox.',fmt((bo+ma*24)/1000,1)+' L')],
+   txt:(v.hipo?'Bolo de 10 mL/kg en 1–2 h. ':'Sin hipovolemia: <b>no dar bolo</b>. ')+'Mantención 1,5 mL/kg/h de Ringer lactato. Metas: FC &lt; 120, PAM 65–85, diuresis &gt; 0,5 mL/kg/h, BUN y hematocrito que bajan. Reevaluar a las 3, 12, 24, 48 y 72 h y suspender al tolerar la vía oral.'+(v.com?' <b>Comorbilidad</b>: bolos más pequeños y reevaluación más frecuente (ecografía pulmonar, balance).':'')+' El esquema agresivo (20 mL/kg + 3 mL/kg/h) aumentó la sobrecarga (20,5 % vs 6,3 %) sin beneficio.'}},
+ ref:'de-Madaria E et al. N Engl J Med 2022;387:989-1000 · Tenner S et al. Am J Gastroenterol 2024;119:419-37.'},
+
+{id:'htg',g:'Pancreatitis aguda',t:'Hipertrigliceridemia: causalidad e insulina',d:'¿Explican los triglicéridos la pancreatitis? Dosis de insulina EV.',
+ i:[n('tg','Triglicéridos al ingreso','mg/dL','2400'),n('peso','Peso','kg','80'),n('glu','Glicemia','mg/dL','260')],
+ f(v){if(!need(v,['tg']))return null; const mm=v.tg/88.57;
+  const cau=v.tg>1000?'Causa probable':v.tg>=500?'Posible (si no hay otra)':'Improbable'; const cl=v.tg>1000?'bad':v.tg>=500?'mid':'ok';
+  const out=[V('mmol/L',fmt(mm,1)),V('Causalidad',cau,cl)]; let txt='';
+  if(v.peso!==null&&v.tg>=500){out.push(V('Insulina EV',fmt(v.peso*0.1,0)+'–'+fmt(v.peso*0.3,0)+' U/h','mid'));
+    txt='Insulina cristalina 0,1–0,3 U/kg/h'+(v.glu!==null&&v.glu<200?' <b>con glucosa al 5–10 %</b> (glicemia &lt; 200 mg/dL)':'')+' hasta triglicéridos &lt; 500 mg/dL; glicemia cada 1–2 h y potasio cada 4–6 h. Plasmaféresis solo si es refractaria o hay deterioro. Al alta: fenofibrato + omega-3 + dieta + control glicémico + cero alcohol.';}
+  else txt='Con TG &lt; 500 mg/dL la hipertrigliceridemia no explica la pancreatitis: buscar otra causa. Recuerde que el ayuno y los fluidos bajan los TG en horas.';
+  return {vals:out,txt}},
+ ref:'Tenner S et al. Am J Gastroenterol 2024;119:419-37 · IAP 2025.'},
+
+/* ---------- post-CPRE ---------- */
+{id:'pep',g:'Post-CPRE',t:'Riesgo de pancreatitis post-CPRE y profilaxis',d:'Factores definitivos y probables (ESGE 2020) y profilaxis recomendada.',
+ i:[c('d1','Definitivo · paciente: sospecha de disfunción del esfínter de Oddi'),c('d2','Definitivo · paciente: sexo femenino'),c('d3','Definitivo · paciente: pancreatitis previa'),c('d4','Definitivo · paciente: pancreatitis post-CPRE previa'),
+    c('d5','Definitivo · procedimiento: > 5 intentos o > 5 min de canulación'),c('d6','Definitivo · procedimiento: > 1 paso de guía al conducto pancreático'),c('d7','Definitivo · procedimiento: inyección del conducto pancreático'),
+    c('p1','Probable · edad joven'),c('p2','Probable · vía biliar no dilatada'),c('p3','Probable · sin pancreatitis crónica'),c('p4','Probable · bilirrubina normal'),c('p5','Probable · precorte'),c('p6','Probable · esfinterotomía pancreática'),c('p7','Probable · dilatación con balón de esfínter intacto'),c('p8','Probable · falla en extraer cálculos'),c('p9','Probable · ultrasonido intraductal'),
+    c('ci','Contraindicación a AINE (alergia, falla renal, úlcera activa, embarazo tardío)')],
+ f(v){const D=['d1','d2','d3','d4','d5','d6','d7'].filter(k=>v[k]).length, Pb=['p1','p2','p3','p4','p5','p6','p7','p8','p9'].filter(k=>v[k]).length;
+  const alto=D>=1||Pb>=2, proc=v.d5||v.d6||v.d7||v.p5||v.p6||v.p7;
+  let txt=v.ci?'<b>Sin AINE</b>: hidratación con Ringer lactato (3 mL/kg/h durante, 20 mL/kg al terminar y 3 mL/kg/h por 8 h) si no hay cardiopatía ni nefropatía; alternativa: nitroglicerina sublingual.':'<b>Indometacina o diclofenaco 100 mg rectal</b> antes o durante la CPRE (todos los pacientes).';
+  if(alto&&proc) txt+=' Con factores del procedimiento: <b>prótesis pancreática profiláctica</b> (5 Fr) además del AINE (SVI: superior a indometacina sola).';
+  else if(alto) txt+=' Riesgo alto por factores del paciente: canulación guiada por guía y prótesis pancreática si durante el procedimiento se canula o inyecta el Wirsung.';
+  txt+=' La medida más eficaz es no hacer CPRE sin indicación terapéutica.';
+  return {vals:[V('Definitivos',D),V('Probables',Pb),V('Riesgo',alto?'Alto':'Promedio',alto?'bad':'ok')],txt}},
+ ref:'Dumonceau JM et al. ESGE Guideline. Endoscopy 2020;52:127-49 · Elmunzer BJ et al. Lancet 2024;403:450-8 (SVI).'},
+/* ---------- pancreatitis crónica ---------- */
+{id:'rosemont',g:'Pancreatitis crónica',t:'Rosemont (endosonografía)',d:'Criterios endosonográficos de pancreatitis crónica.',
+ i:[c('a1','Mayor A: focos hiperecogénicos con sombra acústica'),c('a2','Mayor A: cálculos en el conducto principal'),c('b','Mayor B: lobularidad con patrón en panal'),
+    c('m1','Menor: quistes'),c('m2','Menor: conducto principal ≥ 3,5 mm'),c('m3','Menor: contorno irregular del conducto principal'),c('m4','Menor: ramas laterales dilatadas ≥ 1 mm'),
+    c('m5','Menor: pared ductal hiperecogénica'),c('m6','Menor: bandas hiperecogénicas (strands)'),c('m7','Menor: focos hiperecogénicos sin sombra'),c('m8','Menor: lobularidad no contigua')],
+ f(v){const A=(v.a1?1:0)+(v.a2?1:0), B=!!v.b, M=['m1','m2','m3','m4','m5','m6','m7','m8'].filter(k=>v[k]).length, excl=v.m1||v.m2||v.m4||v.m7;
+  let r;
+  if((A>=1&&M>=3)||(A>=1&&B)||A>=2) r='Consistente';
+  else if((A>=1&&M<3)||(B&&M>=3)||M>=5) r='Sugerente';
+  else if((M>=3&&M<=4)||(B&&M<3)) r='Indeterminada';
+  else r=excl&&M>0?'Indeterminada':'Normal';
+  const cl={Consistente:'bad',Sugerente:'mid',Indeterminada:'mid',Normal:'ok'}[r];
+  return {vals:[V('Mayor A',A),V('Mayor B',B?'Sí':'No'),V('Menores',M),V('Resultado',r,cl)],
+   txt:r==='Consistente'?'Consistente con pancreatitis crónica.':r==='Sugerente'?'Sugerente: integrar con clínica, TC/RM y función exocrina.':r==='Indeterminada'?'Indeterminada: hallazgos frecuentes con la edad, el tabaco, la obesidad o la diabetes. <b>No rotular pancreatitis crónica</b> sin clínica ni otra prueba alterada.':'Normal (≤ 2 menores, sin quistes, conducto dilatado, ramas dilatadas ni focos sin sombra).'}},
+ ref:'Catalano MF et al. Gastrointest Endosc 2009;69:1251-61.'},
+
+{id:'cambridge',g:'Pancreatitis crónica',t:'Cambridge (CPRM o CPRE)',d:'Grado de cambios ductales en pancreatitis crónica.',
+ i:[s('mpd','Conducto principal',[['n','Normal'],['a','Anormal (dilatado, irregular o estenótico)']]),n('ram','Ramas laterales anormales','n.º','4'),
+    c('cav','Cavidad > 10 mm'),c('obs','Obstrucción del conducto'),c('cal','Defectos de llenado (cálculos)'),c('sev','Dilatación o irregularidad grave del conducto principal')],
+ f(v){if(!need(v,['ram']))return null; const sev=v.cav||v.obs||v.cal||v.sev; let g,cl;
+  if(v.mpd==='a'&&v.ram>3&&sev){g='Marcado';cl='bad'} else if(v.mpd==='a'&&v.ram>3){g='Moderado';cl='bad'} else if(v.mpd==='n'&&v.ram>=3){g='Leve';cl='mid'}
+  else if(v.mpd==='n'&&v.ram>0){g='Dudoso';cl='mid'} else if(v.mpd==='n'){g='Normal';cl='ok'} else {g='No clasificable';cl='mid'}
+  return {vals:[V('Cambridge',g,cl)],txt:{Normal:'Conducto y ramas normales.',Dudoso:'&lt; 3 ramas anormales.',Leve:'≥ 3 ramas anormales con conducto principal normal.',Moderado:'Conducto principal anormal + &gt; 3 ramas anormales.',Marcado:'Moderado + cavidad &gt; 10 mm, obstrucción, cálculos o dilatación/irregularidad grave.','No clasificable':'Conducto principal anormal con ≤ 3 ramas: describir; considerar obstrucción focal (tumor, IPMN del conducto principal).'}[g]}},
+ ref:'Axon AT et al. Gut 1984;25:1107-12.'},
+
+{id:'tigaro',g:'Pancreatitis crónica',t:'TIGAR-O versión 2 (perfil etiológico)',d:'Lista de factores de riesgo: registra todos los presentes (suelen coexistir).',
+ i:[c('alc','T · Alcohol (≥ 5 tragos/día o equivalente)'),c('tab','T · Tabaco'),c('ca','T · Hipercalcemia / hiperparatiroidismo'),c('tg','T · Hipertrigliceridemia'),c('erc','T · Enfermedad renal crónica'),c('far','T · Fármacos o toxinas'),
+    c('idp','I · Inicio precoz (< 35 años) sin causa'),c('gen','G · Variante genética conocida (PRSS1, CFTR, SPINK1, CTRC…)'),c('fam','G · Antecedente familiar de pancreatitis'),
+    c('aip','A · Pancreatitis autoinmune (IgG4, otros órganos)'),c('rap','R · Pancreatitis aguda recurrente o necrotizante previa'),c('obs','O · Obstrucción (tumor, estenosis, cálculo, divisum como cofactor)')],
+ f(v){const L={alc:'alcohol',tab:'tabaco',ca:'hipercalcemia',tg:'hipertrigliceridemia',erc:'ERC',far:'fármacos/toxinas',idp:'idiopática precoz',gen:'genética',fam:'antecedente familiar',aip:'autoinmune',rap:'recurrente/grave',obs:'obstructiva'};
+  const on=Object.keys(L).filter(k=>v[k]); if(!on.length)return null;
+  const rec=[]; if(v.alc||v.tab)rec.push('cesación de alcohol y tabaco (cambian la progresión)'); if(v.idp||v.fam||(v.rap&&!v.alc))rec.push('estudio genético con consejería'); if(v.gen&&v.fam)rec.push('si es PRSS1: vigilancia de cáncer desde los 40 años'); if(v.aip)rec.push('IgG4 y criterios ICDC'); if(v.obs)rec.push('descartar tumor o IPMN con RM/endosonografía'); if(v.tg)rec.push('fibrato + omega-3, meta TG &lt; 500'); if(v.ca)rec.push('estudio de hiperparatiroidismo');
+  return {vals:[V('Factores',on.length,on.length>1?'mid':'')],txt:'<b>Perfil</b>: '+on.map(k=>L[k]).join(' · ')+'.<br><b>Acciones</b>: '+(rec.join('; ')||'—')+'.'}},
+ ref:'Whitcomb DC; NAPS2. Clin Transl Gastroenterol 2019;10:e00027.'},
+
+{id:'pert',g:'Pancreatitis crónica',t:'Dosis de PERT (enzimas)',d:'Cápsulas por comida y por mes según la guía europea 2025 y AGA 2023.',
+ i:[s('cap','Presentación (UL de lipasa por cápsula)',[['25000','25.000'],['10000','10.000'],['40000','40.000']]),s('niv','Nivel de dosis',[['1','Inicio: 50.000 por comida / 25.000 por colación'],['2','Duplicada: 100.000 / 50.000'],['3','Triplicada: 150.000 / 75.000']]),
+    n('com','Comidas principales al día','n.º','3'),n('col','Colaciones al día','n.º','2'),n('peso','Peso (opcional, para tope en fibrosis quística)','kg','')],
+ f(v){if(!need(v,['com','col']))return null; const u=+v.cap, k=+v.niv, pc=50000*k, ps=25000*k;
+  const cc=Math.ceil(pc/u), cs=Math.ceil(ps/u), dia=cc*v.com+cs*v.col, ul=(cc*v.com+cs*v.col)*u;
+  let txt=`<b>${cc}</b> cápsula(s) de ${u.toLocaleString('es-CL')} UL con cada comida y <b>${cs}</b> con cada colación, tomadas <b>durante</b> la comida. Total ≈ ${dia} cápsulas/día (${(ul/1000).toLocaleString('es-CL')} mil UL) y ≈ ${dia*30} cápsulas al mes.`;
+  if(k===1) txt+=' Si persisten síntomas o no mejora la nutrición en 4–8 semanas: duplicar.'; else if(k===2) txt+=' Si no responde: agregar IBP y luego buscar otra causa (SIBO, celíaca, ácidos biliares).'; else txt+=' Con dosis triple sin respuesta: confirmar el diagnóstico y buscar otra causa de malabsorción.';
+  if(v.peso) {const kg=ul/v.peso; txt+=` Equivale a ${Math.round(kg).toLocaleString('es-CL')} UL/kg/día`+(kg>10000?' (<b>sobre 10.000 UL/kg/día</b>: tope en fibrosis quística por colonopatía fibrosante).':'.');}
+  return {vals:[V('Por comida',cc+' cáps.'),V('Por colación',cs+' cáps.'),V('Al mes',dia*30+' cáps.','mid')],txt}},
+ ref:'Dominguez-Muñoz JE et al. United European Gastroenterol J 2025;13:125-72 · Whitcomb DC et al. Gastroenterology 2023;165:1292-301.'},
+
+/* ---------- autoinmune ---------- */
+{id:'icdc',g:'Autoinmune',t:'ICDC: pancreatitis autoinmune tipo 1',d:'Criterios internacionales de consenso (2011) para el tipo 1.',
+ i:[s('p','Parénquima (TC/RM)',[['t','Típica: aumento difuso con halo y realce tardío'],['i','Indeterminada: aumento focal o segmentario'],['a','Atípica: masa hipodensa, dilatación ductal o atrofia distal']]),
+    s('d','Conducto (CPRE/CPRM)',[['0','Sin criterio'],['1','Nivel 1: estenosis larga (> 1/3) o múltiple sin dilatación proximal marcada'],['2','Nivel 2: estenosis segmentaria o focal con dilatación < 5 mm']]),
+    s('s','Serología IgG4',[['0','Normal'],['2','Nivel 2: 1–2 × LSN'],['1','Nivel 1: > 2 × LSN']]),
+    s('o','Otros órganos',[['0','No'],['2','Nivel 2: examen o imagen sugerente (glándulas salivales o lagrimales simétricas, compromiso renal radiológico)'],['1','Nivel 1: histología extrapancreática o imagen típica (estenosis biliar proximal/hiliar, fibrosis retroperitoneal)']]),
+    s('h','Histología del páncreas',[['0','No disponible o negativa'],['2','Nivel 2: 2 de 4 rasgos de LPSP (biopsia con aguja)'],['1','Nivel 1: ≥ 3 rasgos de LPSP (pieza o biopsia con núcleo)']]),
+    c('rt','Respuesta rápida a corticoides (con cáncer descartado)')],
+ f(v){const L1=['s','o','h'].filter(k=>v[k]==='1').length, L2=['s','o','h'].filter(k=>v[k]==='2').length; let r,cl='mid',txt='';
+  if(v.h==='1'){r='Definitivo';cl='bad';txt='Histología LPSP de nivel 1: basta por sí sola.'}
+  else if(v.p==='t'&&(L1+L2)>=1){r='Definitivo';cl='bad';txt='Imagen típica + criterio no ductal de nivel 1 o 2.'}
+  else if(v.p==='i'&&(L1+(v.d!=='0'?1:0))>=2){r='Definitivo';cl='bad';txt='Imagen indeterminada + ≥ 2 criterios de nivel 1 (el ductal de nivel 2 cuenta como nivel 1 en este escenario).'}
+  else if(v.p==='i'&&v.rt&&((v.s==='1'||v.o==='1')||(v.d==='1'&&L2>=1))){r='Definitivo';cl='bad';txt='Imagen indeterminada + criterios de nivel 1 (o D1 + nivel 2) + respuesta a corticoides.'}
+  else if(v.p==='i'&&v.rt&&L2>=1){r='Probable';txt='Imagen indeterminada + criterio de nivel 2 + respuesta a corticoides.'}
+  else if(v.p==='t'&&v.d!=='0'&&v.rt){r='Probable';txt='Imagen típica con criterio ductal y respuesta a corticoides.'}
+  else if(v.p==='a'){r='No aplica';txt='Imagen atípica: <b>excluir adenocarcinoma</b>; el diagnóstico de pancreatitis autoinmune solo con histología (biopsia con núcleo o resección).'}
+  else {r='No cumple';cl='ok';txt='No cumple criterios de tipo 1. Si la sospecha persiste: endosonografía con biopsia; considerar tipo 2 (colitis ulcerosa, IgG4 normal).'}
+  return {vals:[V('Tipo 1',r,cl)],txt:txt+' La prueba terapéutica con prednisona se hace solo tras un estudio negativo para cáncer, por 2 semanas, con reevaluación por imagen.'}},
+ ref:'Shimosegawa T et al. Pancreas 2011;40:352-8.'},
+
+/* ---------- quistes ---------- */
+{id:'kyoto',g:'Quistes',t:'IPMN: Kyoto 2024',d:'Estigmas de alto riesgo, características preocupantes, conducta e intervalo de vigilancia del IPMN.',
+ i:[s('tipo','Tipo',[['bd','IPMN de rama'],['md','Conducto principal o mixto']]),n('tam','Tamaño del quiste mayor','mm','24'),n('mpd','Diámetro del Wirsung','mm','3'),n('nod','Nódulo mural con realce (0 si no hay)','mm','0'),n('crec','Crecimiento','mm/año','0'),
+    c('ict','Ictericia obstructiva con quiste en la cabeza'),c('cit','Citología sospechosa o positiva'),c('pa','Pancreatitis aguda atribuible'),c('dm','Diabetes nueva o descompensación aguda en el último año'),c('ca','CA 19-9 elevado'),
+    c('par','Pared engrosada o con realce'),c('abr','Cambio abrupto de calibre del Wirsung con atrofia distal'),c('adn','Adenopatías'),c('noqx','No es candidato quirúrgico (edad, comorbilidad o preferencia)'),n('est','Años de estabilidad (opcional)','años','')],
+ f(v){if(!need(v,['tam','mpd']))return null; const nod=v.nod||0, cr=v.crec||0;
+  const hrs=[v.ict&&'ictericia',nod>=5&&'nódulo ≥ 5 mm',v.mpd>=10&&'Wirsung ≥ 10 mm',v.cit&&'citología positiva'].filter(Boolean);
+  const wf=[v.tam>=30&&'quiste ≥ 30 mm',(nod>0&&nod<5)&&'nódulo < 5 mm',v.par&&'pared engrosada',(v.mpd>=5&&v.mpd<10)&&'Wirsung 5–9,9 mm',v.abr&&'cambio abrupto de calibre',v.adn&&'adenopatías',cr>=2.5&&'crecimiento ≥ 2,5 mm/año',v.pa&&'pancreatitis',v.dm&&'diabetes nueva',v.ca&&'CA 19-9 alto'].filter(Boolean);
+  let con,cl,txt;
+  if(hrs.length){con=v.noqx?'HRS · no candidato':'Resección';cl='bad';txt='<b>Estigmas de alto riesgo</b>: '+hrs.join(', ')+'. '+(v.noqx?'No candidato: discutir objetivos; la vigilancia carece de sentido si no se operaría.':'Resección en centro de alto volumen.');}
+  else if(wf.length){con='Endosonografía';cl='mid';txt='<b>Características preocupantes</b> ('+wf.length+'): '+wf.join(', ')+'. Endosonografía ± punción (CEA, glucosa, citología) y comité. '+(wf.length>=2?'<b>≥ 2 WF</b>: riesgo ≈ 8 veces mayor de neoplasia avanzada a 3 años (Gastroenterology 2026): considerar cirugía en el paciente apto. ':'')+'Si no se opera: control cada 6 meses.';}
+  else if(v.tipo==='md'){con='Evaluar resección';cl='mid';txt='IPMN del conducto principal o mixto: riesgo alto de displasia de alto grado o cáncer; discutir resección.';}
+  else if(v.noqx){con='Suspender';cl='ok';txt='Sin WF ni HRS en un paciente que no sería operado: <b>suspender la vigilancia</b>.';}
+  else {const it=v.tam<20?'6 meses una vez, luego cada 18 meses':'6 meses dos veces, luego cada 12 meses'; con=v.tam<20?'Cada 18 meses':'Cada 12 meses'; cl='ok';
+    txt='Sin WF ni HRS: vigilancia con RM (o endosonografía alternada) — '+it+'.'+(v.tam<20&&v.est>=5?' <b>Estable ≥ 5 años y &lt; 20 mm</b>: Kyoto permite discutir suspender la vigilancia.':'');}
+  return {vals:[V('HRS',hrs.length,hrs.length?'bad':'ok'),V('WF',wf.length,wf.length?'mid':'ok'),V('Conducta',con,cl)],txt}},
+ ref:'Ohtsuka T et al. Pancreatology 2024;24:255-70 · Chhoda A et al. Gastroenterology 2026.'},
+
+{id:'liquido',g:'Quistes',t:'Líquido del quiste pancreático',d:'Interpretación de CEA, glucosa, amilasa y marcadores moleculares del líquido obtenido por endosonografía.',
+ i:[n('cea','CEA','ng/mL','310'),n('glu','Glucosa','mg/dL','22'),n('ami','Amilasa','U/L','180'),c('kras','KRAS mutado'),c('gnas','GNAS mutado'),c('vhl','VHL mutado'),c('ctnnb1','CTNNB1 (β-catenina) mutado'),c('adv','TP53, PIK3CA, PTEN o SMAD4 alterados'),c('cito','Citología sospechosa o positiva')],
+ f(v){const r=[]; let tipo='Indeterminado', cl='mid';
+  const muc=(v.cea!==null&&v.cea>192)||(v.glu!==null&&v.glu<50)||v.kras||v.gnas;
+  const ser=(v.cea!==null&&v.cea<5)&&!(v.glu!==null&&v.glu<50)&&!v.kras&&!v.gnas;
+  if(v.cea!==null)r.push(v.cea>192?'CEA &gt; 192: mucinoso (especificidad ≈ 85 %)':v.cea<5?'CEA &lt; 5: seroso o pseudoquiste':'CEA intermedio: no concluyente');
+  if(v.glu!==null)r.push(v.glu<50?'Glucosa &lt; 50 mg/dL: mucinoso (sensibilidad ≈ 90 %)':'Glucosa ≥ 50: favorece no mucinoso');
+  if(v.ami!==null)r.push(v.ami>250?'Amilasa &gt; 250: comunicación ductal o pseudoquiste':'Amilasa baja: sin comunicación evidente');
+  if(v.gnas)r.push('GNAS: específico de IPMN'); if(v.kras)r.push('KRAS: mucinoso (IPMN o MCN)'); if(v.vhl)r.push('VHL: cistadenoma seroso'); if(v.ctnnb1)r.push('CTNNB1: neoplasia sólida pseudopapilar');
+  if(v.ctnnb1){tipo='Pseudopapilar';cl='mid'} else if(muc){tipo=v.gnas?'IPMN':'Mucinoso';cl='mid'} else if(v.vhl||ser){tipo=(v.ami!==null&&v.ami>250)?'Pseudoquiste o seroso':'Seroso';cl='ok'}
+  if(v.adv||v.cito){r.push('<b>'+(v.adv?'Alteraciones de neoplasia avanzada':'')+(v.adv&&v.cito?' y ':'')+(v.cito?'citología positiva':'')+'</b>: displasia de alto grado o cáncer probable → comité quirúrgico');cl='bad'}
+  if(!r.length)return null;
+  return {vals:[V('Orientación',tipo,cl)],txt:r.join('<br>')+'<br>El CEA no se correlaciona con malignidad.'}},
+ ref:'Brugge WR et al. Gastroenterology 2004;126:1330-6 · Ohtsuka T et al. Pancreatology 2024;24:255-70.'},
+
+/* ---------- adenocarcinoma ---------- */
+{id:'resec',g:'Adenocarcinoma',t:'Resecabilidad (NCCN)',d:'Categoría de resecabilidad por TC con protocolo de páncreas.',
+ i:[s('loc','Ubicación',[['h','Cabeza o proceso uncinado'],['c','Cuerpo o cola']]),
+    s('ams','Arteria mesentérica superior',[['0','Sin contacto'],['le','Contacto ≤ 180°'],['gt','Contacto > 180°']]),
+    s('tc','Tronco celíaco',[['0','Sin contacto'],['le','Contacto ≤ 180°'],['gt','Contacto > 180°']]),
+    s('ahc','Arteria hepática común',[['0','Sin contacto'],['c','Contacto sin extensión al tronco ni a la bifurcación'],['ext','Contacto con extensión al tronco celíaco o a la bifurcación']]),
+    s('ven','Vena mesentérica superior / porta',[['0','Sin contacto'],['le','≤ 180° sin irregularidad'],['r','> 180°, o ≤ 180° con irregularidad o trombosis, reconstruible'],['nr','No reconstruible u ocluida']]),
+    c('ao','Compromiso aórtico'),c('met','Metástasis a distancia')],
+ f(v){let cat;
+  if(v.met)cat='Metastásico';
+  else if(v.loc==='h'){ if(v.ams==='gt'||v.tc==='gt'||v.ahc==='ext'||v.ven==='nr')cat='Localmente avanzado'; else if(v.ams==='le'||v.tc==='le'||v.ahc==='c'||v.ven==='r')cat='Limítrofe'; else cat='Resecable';}
+  else { if(v.ams==='gt'||(v.tc==='gt'&&v.ao)||v.ven==='nr')cat='Localmente avanzado'; else if(v.tc==='gt')cat='Limítrofe o localmente avanzado'; else if(v.ams==='le'||v.tc==='le'||v.ahc!=='0'||v.ven==='r')cat='Limítrofe'; else cat='Resecable';}
+  const cl={'Resecable':'ok','Limítrofe':'mid','Limítrofe o localmente avanzado':'mid','Localmente avanzado':'bad','Metastásico':'bad'}[cat];
+  const txt={'Resecable':'Cirugía + mFOLFIRINOX adyuvante; neoadyuvancia si hay rasgos de alto riesgo (CA 19-9 muy alto, tumor grande, adenopatías, baja de peso o dolor). Sin colangitis y con cirugía pronta: no drenar la vía biliar de rutina.','Limítrofe':'Neoadyuvancia (mFOLFIRINOX o gemcitabina + nab-paclitaxel) ± radioterapia; reevaluar y operar si hay respuesta o estabilidad sin progresión extrapancreática. Requiere biopsia.','Limítrofe o localmente avanzado':'Tronco celíaco &gt; 180° sin compromiso aórtico en cuerpo-cola: algunos centros lo consideran limítrofe (resección de Appleby modificada con gastroduodenal indemne). Comité.','Localmente avanzado':'Quimioterapia de inducción; radioterapia o SBRT en seleccionados; exploración solo si hay respuesta marcada.','Metastásico':'Terapia sistémica según estado funcional y perfil molecular; paliación endoscópica.'}[cat];
+  return {vals:[V('Categoría',cat,cl)],txt:txt+' Estudio germinal y NGS somática en todos.'}},
+ ref:'NCCN Pancreatic Adenocarcinoma v4.2026 (PANC-C).'},
+
+{id:'tnm',g:'Adenocarcinoma',t:'TNM AJCC 8.ª (páncreas exocrino)',d:'Estadificación anatómica vigente en 2026 para el adenocarcinoma.',
+ i:[n('tam','Tamaño tumoral','cm','3.2'),c('art','Compromete tronco celíaco, AMS o hepática común (T4)'),n('gang','Ganglios positivos','n.º','2'),c('m1','Metástasis a distancia')],
+ f(v){if(!need(v,['tam','gang']))return null;
+  const T=v.art?'T4':v.tam<=0.5?'T1a':v.tam<=1?'T1b':v.tam<=2?'T1c':v.tam<=4?'T2':'T3', N=v.gang===0?'N0':v.gang<=3?'N1':'N2', M=v.m1?'M1':'M0';
+  const st=v.m1?'IV':(T==='T4'||N==='N2')?'III':N==='N1'?'IIB':T==='T3'?'IIA':T==='T2'?'IB':'IA';
+  return {vals:[V('T',T),V('N',N),V('M',M),V('Estadio',st,st==='IA'||st==='IB'?'ok':st==='IIA'||st==='IIB'?'mid':'bad')],
+   txt:'IA T1N0 · IB T2N0 · IIA T3N0 · IIB T1–3 N1 · III cualquier T N2 o T4 · IV M1. La resecabilidad no se define por el TNM sino por la relación vascular (NCCN).'}},
+ ref:'Amin MB et al. AJCC Cancer Staging Manual, 8th ed. 2017 · Kamarajah SK et al. (validación).'},
+
+{id:'endpac',g:'Adenocarcinoma',t:'ENDPAC (diabetes de inicio reciente)',d:'Riesgo de cáncer de páncreas a 3 años en diabetes de inicio reciente ≥ 50 años.',
+ i:[n('g0','Glicemia ≈ 1 año antes del diagnóstico de diabetes','mg/dL','98'),n('g1','Glicemia al diagnóstico de diabetes','mg/dL','172'),n('dw','Cambio de peso en ese año (negativo si bajó)','kg','-5'),n('age','Edad al diagnóstico de diabetes','años','66')],
+ f(v){if(!need(v,['g0','g1','dw','age']))return null;
+  const c0=v.g0<100?1:v.g0<110?2:v.g0<126?3:v.g0<=160?4:5, c1=v.g1<126?null:v.g1<=160?4:5; if(c1===null)return {vals:[V('ENDPAC','—','mid')],txt:'La glicemia al diagnóstico debe ser ≥ 126 mg/dL (diabetes de inicio reciente definida por glicemia).'};
+  const A=Math.max(0,c1-c0), w=v.dw, B=w<=-6?6:w<=-4?4:w<=-2?2:w<2?0:w<4?-2:w<6?-4:-6, C=v.age<=59?-1:v.age<70?0:1, s=A+B+C;
+  const cat=s>=3?'Alto':s>=1?'Intermedio':'Bajo';
+  return {vals:[V('Δ glicemia',A),V('Δ peso',B),V('Edad',C),V('ENDPAC',s,s>=3?'bad':s>=1?'mid':'ok'),V('Riesgo',cat,s>=3?'bad':s>=1?'mid':'ok')],
+   txt:s>=3?'<b>≥ 3</b>: 3,6 % desarrolló cáncer de páncreas a 3 años (≈ 4,4 veces el basal de 0,82 %): estudiar con TC con protocolo de páncreas o endosonografía.':s>=1?'1–2: riesgo 0,5 %: no justifica estudio rutinario; reevaluar si aparece baja de peso u otros signos.':'≤ 0: sin cánceres en la validación; manejar como diabetes tipo 2.'}},
+ ref:'Sharma A et al. Gastroenterology 2018;155:730-9.'},
+
+{id:'caps',g:'Adenocarcinoma',t:'Vigilancia de alto riesgo (CAPS 2020 · AGA 2020)',d:'¿Corresponde vigilancia de cáncer de páncreas y desde qué edad?',
+ i:[n('age','Edad actual','años','47'),s('gen','Variante germinal',[['0','Ninguna conocida'],['cdkn2a','CDKN2A'],['stk11','STK11 (Peutz-Jeghers)'],['prss1','PRSS1 (pancreatitis hereditaria)'],['brca','BRCA2, BRCA1, PALB2, ATM o Lynch']]),
+    n('fdr','Familiares de primer grado con cáncer de páncreas','n.º','1'),n('otr','Otros familiares del mismo lado con cáncer de páncreas','n.º','1'),n('jov','Edad del familiar más joven al diagnóstico (opcional)','años','')],
+ f(v){if(!need(v,['age','fdr','otr']))return null; let ok=false, ini=null, base='';
+  const fam=v.fdr+v.otr>=2&&v.fdr>=1;
+  if(v.gen==='cdkn2a'){ok=true;ini=40;base='CDKN2A (con o sin antecedente familiar)'}
+  else if(v.gen==='stk11'){ok=true;ini=35;base='Peutz-Jeghers (STK11): 35–40 años'}
+  else if(v.gen==='prss1'){ok=true;ini=40;base='Pancreatitis hereditaria (PRSS1): 40 años o 20 años tras el primer episodio'}
+  else if(v.gen==='brca'){ if(v.fdr>=1){ok=true;ini=45;base='Portador con ≥ 1 familiar de primer grado afectado: 45–50 años'} else base='Portador sin familiar de primer grado afectado: vigilancia no recomendada de rutina (decisión individual)';}
+  else if(fam){ok=true;ini=50;base='Familiar (≥ 2 afectados del mismo lado, ≥ 1 de primer grado): 50–55 años'}
+  else base='No cumple criterios de alto riesgo: no se recomienda vigilancia (la población general no se tamiza).';
+  if(ok&&v.jov) ini=Math.min(ini,v.jov-10);
+  const ya=ok&&v.age>=ini;
+  return {vals:[V('Vigilancia',ok?(ya?'Indicada ahora':'Desde los '+ini):'No',ok?(ya?'bad':'mid'):'ok')],
+   txt:base+(ok?`. Inicio: ${ini} años${v.jov?' (o 10 años antes del caso más joven)':''}. RM con CPRM y/o endosonografía anual alternadas + glicemia o HbA1c; idealmente en programa multidisciplinario. Consejería genética y estudio germinal si no se ha hecho.`:'')}},
+ ref:'Goggins M et al. Gut 2020;69:7-17 (CAPS) · Aslanian HR et al. Gastroenterology 2020;159:358-62 (AGA).'},
+
+/* ---------- TNE ---------- */
+{id:'oms',g:'TNE',t:'Grado OMS 2022 de neoplasias neuroendocrinas',d:'Grado por Ki-67, mitosis y diferenciación.',
+ i:[s('dif','Diferenciación',[['b','Bien diferenciado'],['p','Pobremente diferenciado (células pequeñas o grandes)']]),n('ki','Ki-67','%','6'),n('mit','Mitosis','/2 mm²','')],
+ f(v){if(!need(v,['ki']))return null; if(v.dif==='p')return {vals:[V('Categoría','CNE','bad')],txt:'Carcinoma neuroendocrino (Ki-67 &gt; 20 %, habitualmente &gt; 55 %): platino + etopósido; comportamiento agresivo.'};
+  const gk=v.ki<3?1:v.ki<=20?2:3, gm=v.mit===null?0:v.mit<2?1:v.mit<=20?2:3, g=Math.max(gk,gm);
+  const t={1:'G1: no funcionante ≤ 2 cm sin factores de riesgo → vigilancia activa; &gt; 2 cm → resección. Avanzado: análogo de somatostatina.',2:'G2: resección si es localizado (linfadenectomía). Avanzado: análogo de somatostatina (Ki-67 bajo) o ¹⁷⁷Lu-DOTATATE si G2 alto con receptores; everolimus, sunitinib o CAPTEM a la progresión.',3:'TNE G3 (bien diferenciado): no es CNE. Resección si es localizado; avanzado: ¹⁷⁷Lu-DOTATATE (NETTER-2) si hay alta expresión de receptores, CAPTEM o terapias dirigidas; FDG-PET.'}[g];
+  return {vals:[V('Grado','TNE G'+g,g===1?'ok':g===2?'mid':'bad')],txt:t+(gm&&gm!==gk?' Ki-67 y mitosis discrepan: manda el mayor.':'')}},
+ ref:'Rindi G et al. Endocr Pathol 2022;33:115-54 · ENETS 2023.'}
+];
+
+/* ===================== ficha, escala y ejemplos de cada calculadora ===================== */
+/* uso: 'r' rutina (sala/consulta diaria) · 's' situacional (escenario específico) · 'x' referencia (redundante o de nicho) */
+const USO={r:['Rutina','Uso diario en sala o consulta'],s:['Situacional','Escenario específico'],x:['Oculta','Redundante: fuera del menú']};
+/* entrada numérica: acepta coma o punto decimal (teclados móviles en español), un solo separador y signo negativo inicial */
+const limpiaNum=s=>{s=String(s).replace(/[−–]/g,'-').replace(/[^0-9.,-]/g,''); const neg=s.startsWith('-'); s=s.replace(/-/g,''); const i=s.search(/[.,]/); if(i>=0)s=s.slice(0,i+1)+s.slice(i+1).replace(/[.,]/g,''); return (neg?'-':'')+s;};
+const P=x=>typeof x==='number'?x:parseFloat(String(x).replace(/\s/g,'').replace(/\./g,'').replace(',','.').replace(/[−–]/,'-'));
+const META={
+bisap:{uso:'r',que:'Cinco variables de las primeras 24 h asociadas a mortalidad hospitalaria.',cuando:'Al ingreso de toda pancreatitis aguda, junto a SIRS y factores del paciente, para decidir nivel de cuidado.',ojo:'VPP bajo: un BISAP bajo no garantiza evolución leve. No reemplaza la reevaluación de BUN, hematocrito y SIRS.',
+ esc:(v,r)=>{const p=+r.vals[0].v;return {h:['BISAP','Mortalidad'],rows:[['0','0,1 %'],['1','0,4 %'],['2','1,6 %'],['3','3,6 %'],['4','7,4 %'],['5','9,5 %']],on:p}},
+ ej:[{l:'Bajo',v:{sirs:true}},{l:'Alto',v:{bun:true,sirs:true,age:true}}]},
+sirs:{uso:'r',que:'Respuesta inflamatoria sistémica (≥ 2 de 4 criterios).',cuando:'Al ingreso y a las 48 h: la persistencia es lo que predice falla orgánica.',ojo:'Inespecífico; la fiebre de la primera semana suele ser SIRS, no infección.',
+ ej:[{l:'Sin SIRS',v:{t:37.2,fc:82,fr:16,wbc:9}},{l:'SIRS persistente',v:{t:38.4,fc:112,fr:24,wbc:15,pers:true}}]},
+haps:{uso:'s',que:'Tres datos del ingreso que predicen un curso no grave.',cuando:'Urgencia: decidir sala básica con seguridad.',ojo:'Solo identifica lo leve; un HAPS negativo no significa grave.',
+ ej:[{l:'Positivo',v:{per:true,hct:40,sex:'m',cr:0.9}},{l:'Negativo',v:{per:true,hct:47,sex:'m',cr:1.1}}]},
+marshall:{uso:'r',que:'Puntaje de disfunción por sistema; ≥ 2 en un sistema = falla orgánica.',cuando:'Seriado en las primeras 72 h para definir falla transitoria o persistente (Atlanta).',ojo:'Sin FiO₂ fiable (O₂ por cánula) estimar con cautela; usar PaO₂ arterial.',
+ ej:[{l:'Sin falla',v:{pf:420,cr:0.9,cv:'0'}},{l:'Falla respiratoria',v:{pf:240,cr:1.2,cv:'0',dur:'t'}},{l:'Falla múltiple',v:{pf:180,cr:2.4,cv:'2',dur:'p'}}]},
+atlanta:{uso:'r',que:'Grado definitivo de gravedad de la pancreatitis aguda (y DBC).',cuando:'Al cierre del episodio, o cuando se conoce la duración de la falla orgánica.',ojo:'No se asigna "grave" al ingreso; las colecciones asintomáticas ya cuentan.',
+ ej:[{l:'Leve',v:{fo:'no'}},{l:'Moderadamente grave',v:{fo:'t',loc:true}},{l:'Grave',v:{fo:'p',nec:true}},{l:'Crítica (DBC)',v:{fo:'p',nec:true,inf:true,loc:true}}]},
+ranson:{uso:'x',que:'Puntaje histórico de 11 criterios (5 al ingreso, 6 a las 48 h).',cuando:'Referencia y examen; poco práctico en la clínica.',ojo:'Requiere 48 h y gases; no se validó con el manejo actual.',
+ ej:[{l:'No biliar, grave',v:{et:'nb',age:62,wbc:17,glu:230,ldh:420,ast:260,ca:true,liq:true}}]},
+ctsi:{uso:'s',que:'Gravedad morfológica por TC (inflamación + necrosis ± complicaciones).',cuando:'TC a las 72–96 h en quien no mejora; informes radiológicos y docencia.',ojo:'La TC precoz subestima la necrosis; Atlanta (clínica) define la gravedad oficial.',
+ ej:[{l:'Edematosa',v:{bal:'2',nec:'0'}},{l:'Necrotizante',v:{bal:'4',nec:'2',ext:true}}]},
+fluidos:{uso:'r',que:'Volumen de Ringer lactato según WATERFALL.',cuando:'Primeras 72 h de toda pancreatitis aguda.',ojo:'Es un punto de partida: la meta clínica manda. En cardiópatas o nefrópatas, bolos menores y reevaluación frecuente.',
+ ej:[{l:'Sin hipovolemia (70 kg)',v:{peso:70}},{l:'Con hipovolemia (80 kg)',v:{peso:80,hipo:true}}]},
+htg:{uso:'s',que:'Si los triglicéridos explican la pancreatitis y cuánta insulina indicar.',cuando:'Triglicéridos ≥ 500 mg/dL al ingreso.',ojo:'Medir al ingreso; tras horas de ayuno y fluidos los valores bajan y se pierde la causa.',
+ ej:[{l:'TG 2.400, glicemia alta',v:{tg:2400,peso:80,glu:260}},{l:'TG 1.200, glicemia normal',v:{tg:1200,peso:65,glu:140}},{l:'TG 350',v:{tg:350}}]},
+pep:{uso:'r',que:'Factores de riesgo de pancreatitis post-CPRE y la profilaxis que corresponde.',cuando:'Antes de toda CPRE y durante el procedimiento si aparecen factores técnicos.',ojo:'El AINE rectal va a todos sin contraindicación, no solo a los de alto riesgo.',
+ ej:[{l:'Riesgo promedio',v:{p4:false}},{l:'Mujer joven, sospecha de DEO',v:{d1:true,d2:true,p1:true}},{l:'Canulación difícil + Wirsung',v:{d5:true,d6:true,d7:true}}]},
+rosemont:{uso:'s',que:'Clasificación endosonográfica de pancreatitis crónica.',cuando:'Endosonografía por sospecha de pancreatitis crónica con TC/RM no concluyentes.',ojo:'Variabilidad interobservador; los criterios menores son frecuentes en mayores, fumadores, obesos y diabéticos.',
+ ej:[{l:'Consistente',v:{a1:true,m3:true,m5:true,m6:true}},{l:'Indeterminada',v:{m5:true,m6:true,m8:true}},{l:'Normal',v:{m6:true}}]},
+cambridge:{uso:'s',que:'Gravedad de los cambios ductales en CPRM o CPRE.',cuando:'Informe de CPRM en pancreatitis crónica.',ojo:'Diseñada para CPRE; la CPRM es menos sensible en ramas laterales (mejor con secretina).',
+ ej:[{l:'Leve',v:{mpd:'n',ram:3}},{l:'Marcado',v:{mpd:'a',ram:6,cal:true}}]},
+tigaro:{uso:'s',que:'Perfil etiológico estructurado de la pancreatitis crónica o recurrente.',cuando:'Al diagnóstico y en la ficha de seguimiento.',ojo:'No es un puntaje: sirve para no omitir factores modificables ni el estudio genético.',
+ ej:[{l:'Alcohol + tabaco',v:{alc:true,tab:true}},{l:'Joven idiopática',v:{idp:true,fam:true,rap:true}}]},
+pert:{uso:'r',que:'Cápsulas de pancreatina por comida y por mes.',cuando:'Al indicar o titular PERT en insuficiencia exocrina.',ojo:'Tomar durante la comida; no restringir grasa; la subdosificación es la regla.',
+ ej:[{l:'Inicio con 25.000',v:{cap:'25000',niv:'1',com:3,col:2}},{l:'Inicio con 10.000',v:{cap:'10000',niv:'1',com:3,col:2}},{l:'Duplicada',v:{cap:'25000',niv:'2',com:3,col:2,peso:60}}]},
+icdc:{uso:'s',que:'Diagnóstico definitivo o probable de pancreatitis autoinmune tipo 1 (ICDC 2011).',cuando:'Masa o aumento pancreático con sospecha de autoinmune, antes de decidir corticoides.',ojo:'Siempre descartar adenocarcinoma: hasta 10 % tiene IgG4 elevada (casi siempre &lt; 2 ×).',
+ ej:[{l:'Típica + IgG4 > 2×',v:{p:'t',d:'0',s:'1',o:'0',h:'0'}},{l:'Indeterminada + IgG4 + otros órganos',v:{p:'i',d:'0',s:'1',o:'1',h:'0'}},{l:'Atípica',v:{p:'a',d:'0',s:'2',o:'0',h:'0'}}]},
+kyoto:{uso:'r',que:'Estigmas de alto riesgo, características preocupantes e intervalo de vigilancia del IPMN.',cuando:'Cada control de un IPMN.',ojo:'La vigilancia solo vale si el paciente sería operado; el número de WF importa.',
+ ej:[{l:'Pequeño estable',v:{tipo:'bd',tam:14,mpd:2,nod:0,crec:0,est:5}},{l:'Una WF',v:{tipo:'bd',tam:32,mpd:3,nod:0,crec:1}},{l:'HRS',v:{tipo:'bd',tam:35,mpd:7,nod:6,crec:3}}]},
+liquido:{uso:'s',que:'Orientación del tipo de quiste por el análisis del líquido.',cuando:'Tras punción por endosonografía de un quiste de tipo incierto o con WF.',ojo:'El CEA distingue mucinoso de no mucinoso, no benigno de maligno.',
+ ej:[{l:'Mucinoso',v:{cea:310,glu:22,ami:180,kras:true,gnas:true}},{l:'Seroso',v:{cea:2,glu:95,ami:60,vhl:true}},{l:'Pseudoquiste',v:{cea:3,glu:90,ami:12000}}]},
+resec:{uso:'r',que:'Categoría de resecabilidad del adenocarcinoma por relación vascular.',cuando:'Tras la TC con protocolo de páncreas, antes de la prótesis y del comité.',ojo:'Depende de la calidad de la TC; la decisión final es del comité en centro de alto volumen.',
+ ej:[{l:'Resecable',v:{loc:'h',ams:'0',tc:'0',ahc:'0',ven:'le'}},{l:'Limítrofe',v:{loc:'h',ams:'le',tc:'0',ahc:'0',ven:'r'}},{l:'Localmente avanzado',v:{loc:'h',ams:'gt',tc:'0',ahc:'0',ven:'0'}}]},
+tnm:{uso:'s',que:'Estadio anatómico AJCC 8.ª del adenocarcinoma.',cuando:'Informe anatomopatológico y estadificación clínica.',ojo:'En 2026 el páncreas exocrino sigue en la 8.ª edición; los TNE pancreáticos ya tienen versión 9.',
+ ej:[{l:'IA',v:{tam:1.5,gang:0}},{l:'IIB',v:{tam:3.2,gang:2}},{l:'III',v:{tam:2.5,art:true,gang:1}}]},
+endpac:{uso:'s',que:'Riesgo de cáncer de páncreas en diabetes de inicio reciente.',cuando:'Diabetes nueva ≥ 50 años, sobre todo con baja de peso.',ojo:'Requiere glicemia del año previo y el peso; validación externa variable.',
+ ej:[{l:'Alto',v:{g0:98,g1:172,dw:-5,age:66}},{l:'Bajo',v:{g0:118,g1:140,dw:3,age:55}}]},
+caps:{uso:'s',que:'Indicación y edad de inicio de la vigilancia de cáncer de páncreas en alto riesgo.',cuando:'Consejería de portadores de variantes o con antecedentes familiares.',ojo:'Criterios simplificados de CAPS 2020 y AGA 2020; la decisión final es individual y en programa especializado.',
+ ej:[{l:'BRCA2 + madre',v:{age:47,gen:'brca',fdr:1,otr:0}},{l:'Familiar',v:{age:52,gen:'0',fdr:1,otr:1}},{l:'Sin criterios',v:{age:55,gen:'0',fdr:1,otr:0}}]},
+oms:{uso:'s',que:'Grado OMS 2022 de la neoplasia neuroendocrina.',cuando:'Tras biopsia o resección de un TNE.',ojo:'La biopsia puede subestimar el Ki-67 por muestreo; si discrepan Ki-67 y mitosis, manda el mayor.',
+ esc:(v,r)=>{const g=r.vals[0].v; return {h:['Categoría','Ki-67','Mitosis/2 mm²'],rows:[['TNE G1','&lt; 3 %','&lt; 2'],['TNE G2','3–20 %','2–20'],['TNE G3','&gt; 20 %','&gt; 20'],['CNE','&gt; 20 % (pobre)','&gt; 20']],on:g==='CNE'?3:+String(g).slice(-1)-1}},
+ ej:[{l:'G1',v:{dif:'b',ki:1}},{l:'G2',v:{dif:'b',ki:8}},{l:'G3',v:{dif:'b',ki:28}},{l:'CNE',v:{dif:'p',ki:70}}]}
+};
+
+/* ===================== interfaz ===================== */
+const side=document.getElementById('side'), selm=document.getElementById('selm'), box=document.getElementById('calc');
+const VIS=CALCS.filter(c=>(META[c.id]||{}).uso!=='x'); /* las de referencia quedan ocultas del menú, accesibles desde la curaduría */
+const grupos=[...new Set(VIS.map(c=>c.g))];
+const dot=id=>{const u=(META[id]||{}).uso||'s';return `<i class="${u}" title="${USO[u][0]}"></i>`};
+side.innerHTML='<input type="search" id="fq" placeholder="Buscar calculadora…" aria-label="Buscar calculadora"><a href="#curaduria" data-id="curaduria" class="curl">Cuáles se usan de verdad</a><div class="ley"><i class="r"></i>rutina<i class="s"></i>situacional</div>'+grupos.map(g=>`<h6>${g}</h6>`+VIS.filter(c=>c.g===g).map(c=>`<a href="#${c.id}" data-id="${c.id}">${dot(c.id)}${c.t}</a>`).join('')).join('');
+selm.innerHTML='<option value="curaduria">★ Cuáles se usan de verdad</option>'+grupos.map(g=>`<optgroup label="${g}">`+VIS.filter(c=>c.g===g).map(c=>`<option value="${c.id}">${c.t}</option>`).join('')+'</optgroup>').join('');
+selm.onchange=()=>{location.hash=selm.value};
+document.getElementById('fq').addEventListener('input',e=>{const q=e.target.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  side.querySelectorAll('a').forEach(a=>{a.hidden=!!q&&a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').indexOf(q)<0});});
+
+function campo(f){
+  if(f.t==='n')return `<div class="f"><label for="i-${f.id}">${f.l}${f.u?` <span class="u">(${f.u})</span>`:''}</label><input type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" class="num" id="i-${f.id}" data-k="${f.id}" placeholder="${f.ex?'ej. '+f.ex:''}"></div>`;
+  if(f.t==='t')return `<div class="f full"><label for="i-${f.id}">${f.l}</label><input type="text" id="i-${f.id}" data-k="${f.id}" placeholder="${f.ex?'ej. '+f.ex:''}"></div>`;
+  if(f.t==='s')return `<div class="f"><label for="i-${f.id}">${f.l}</label><select id="i-${f.id}" data-k="${f.id}">${f.o.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
+  return `<div class="f chk full"><input type="checkbox" id="i-${f.id}" data-k="${f.id}"><label for="i-${f.id}">${f.l}</label></div>`;
+}
+function leer(cal){const v={}; cal.i.forEach(f=>{const el=document.getElementById('i-'+f.id);
+  if(f.t==='n'){const x=el.value.trim().replace(/\s/g,'').replace(',','.'); const y=parseFloat(x); v[f.id]=(x===''||x==='-'||isNaN(y))?null:y;}
+  else if(f.t==='c')v[f.id]=el.checked; else v[f.id]=el.value;}); return v;}
+/* carga un ejemplo completo: limpia todo y fija números, textos, listas y casillas */
+function cargar(cal,ej){
+  document.getElementById('frm').reset();
+  cal.i.forEach(f=>{const el=document.getElementById('i-'+f.id); if(!(f.id in ej.v))return; const x=ej.v[f.id];
+    if(f.t==='c')el.checked=!!x; else el.value=String(x);});
+}
+function escala(cal,v,r){const m=META[cal.id]; if(!m||!m.esc)return ''; let e=null; try{e=m.esc(v,r)}catch(err){e=null} if(!e)return '';
+  return `<div class="esc"><h4>Escala completa · fila marcada = este paciente</h4><table><tr>${e.h.map(x=>`<th>${x}</th>`).join('')}</tr>${e.rows.map((row,i)=>`<tr class="${i===e.on?'on':''}">${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;}
+function calcular(cal){const v=leer(cal); let r=null; try{r=cal.f(v)}catch(e){r=null}
+  const out=document.getElementById('res');
+  if(!r){out.innerHTML='<p class="falta">Complete los campos o cargue un ejemplo para ver el resultado.</p>';return;}
+  out.innerHTML=`<div class="vals">${r.vals.map(x=>`<div class="val ${x.cls||''}"><small>${x.k}</small><b>${x.v}</b></div>`).join('')}</div>${escala(cal,v,r)}<div class="interp">${r.txt||''}</div>`;
+}
+function ficha(cal){const m=META[cal.id]; if(!m)return '';
+  return `<details class="ficha" open><summary>Para qué sirve</summary><dl><dt>Qué mide</dt><dd>${m.que}</dd><dt>Cuándo usarla</dt><dd>${m.cuando}</dd><dt>Ojo</dt><dd>${m.ojo}</dd></dl></details>`;}
+function curaduria(){
+  side.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id==='curaduria'));
+  selm.value='curaduria'; document.title='Cuáles se usan de verdad · Calculadoras Páncreas';
+  const filas=u=>CALCS.filter(c=>(META[c.id]||{}).uso===u).map(c=>`<tr><td><a href="#${c.id}">${c.t}</a></td><td>${c.g}</td><td>${META[c.id].cuando}</td></tr>`).join('');
+  const bloque=(u,txt)=>`<h2><span class="uso ${u}">${USO[u][0]}</span> ${CALCS.filter(c=>(META[c.id]||{}).uso===u).length} calculadoras</h2><p class="desc">${txt}</p><div class="wrap"><table><tr><th>Calculadora</th><th>Grupo</th><th>Cuándo usarla</th></tr>${filas(u)}</table></div>`;
+  box.innerHTML=`<div class="cur"><h1>Cuáles se usan de verdad</h1><p class="desc">Clasificación de las ${CALCS.length} calculadoras por uso real en sala, endoscopía y consulta.</p>
+   ${bloque('r','Las que se calculan en casi todo paciente de su escenario (ingreso de una pancreatitis, toda CPRE, todo IPMN, toda masa).')}
+   ${bloque('s','Se usan en un escenario concreto (TC tardía, hipertrigliceridemia, autoinmune, quistes puncionados, alto riesgo genético, TNE).')}
+   ${bloque('x','De referencia o examen: fuera del menú, disponibles desde aquí.')}
+   <h2>Gravedad de la pancreatitis: qué usar</h2><ul><li><b>Al ingreso</b>: SIRS + BISAP (o HAPS para identificar lo leve) + factores del paciente.</li><li><b>Primeras 72 h</b>: Marshall seriado, BUN y hematocrito; la respuesta a la reposición es el mejor predictor.</li><li><b>Al cierre</b>: Atlanta 2012 (y DBC). Ranson y APACHE II quedan de referencia.</li></ul></div>`;
+}
+function abrir(id){
+  if(id==='curaduria')return curaduria();
+  const cal=CALCS.find(c=>c.id===id)||CALCS[0], m=META[cal.id]||{};
+  side.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===cal.id));
+  if(!selm.querySelector(`option[value="${cal.id}"]`))selm.insertAdjacentHTML('beforeend',`<option value="${cal.id}">${cal.t} (oculta)</option>`);
+  selm.value=cal.id; document.title=cal.t+' · Calculadoras Páncreas';
+  const u=m.uso?`<div class="uso ${m.uso}">${USO[m.uso][0]} <span>${USO[m.uso][1]}</span></div>`:'';
+  const ejs=(m.ej||[]).map((e,i)=>`<button type="button" data-ej="${i}">${e.l}</button>`).join('');
+  box.innerHTML=`${u}<h1>${cal.t}</h1><p class="desc">${cal.d}</p>${ficha(cal)}<div class="card"><div class="ejs"><small>Ejemplos</small>${ejs}<button type="button" class="lim" id="lim">Limpiar</button></div><form class="grid" id="frm" onsubmit="return false">${cal.i.map(campo).join('')}</form>
+   <div class="res" id="res"></div><p class="ref">${cal.ref}</p></div>`;
+  const frm=document.getElementById('frm'), bts=[...box.querySelectorAll('[data-ej]')];
+  const marca=b=>bts.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  frm.addEventListener('input',e=>{const t=e.target; if(t.classList&&t.classList.contains('num')){const s=limpiaNum(t.value); if(s!==t.value)t.value=s;} marca(null);calcular(cal)}); frm.addEventListener('change',()=>calcular(cal));
+  bts.forEach(b=>b.onclick=()=>{cargar(cal,m.ej[+b.dataset.ej]); marca(b); calcular(cal)});
+  document.getElementById('lim').onclick=()=>{frm.reset(); marca(null); calcular(cal)};
+  calcular(cal);
+}
+window.addEventListener('hashchange',()=>{abrir(location.hash.slice(1)); window.scrollTo(0,0)});
+abrir(location.hash.slice(1));
+
+(function(){var root=document.documentElement,btn=document.getElementById('tema');
+  try{var g=localStorage.getItem('pancreas-tema');if(g)root.setAttribute('data-theme',g);}catch(e){}
+  btn.onclick=function(){var o=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var nn=o?'light':'dark';root.setAttribute('data-theme',nn);try{localStorage.setItem('pancreas-tema',nn)}catch(e){}};
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){
+    addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})});}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+
+/* ===== Añadidos del repositorio de páncreas ===== */
+.pend{border:1px dashed var(--linea);border-radius:9px;background:#fff;padding:16px 18px;margin:18px 0;color:var(--gris);font-size:13.8px}
+.pend b{color:var(--marino)}
+#nav a.off{color:#7fa9a3;font-style:italic}
+#nav a.off::after{content:" · pendiente";font-size:10.5px;color:#7fa9a3}
+.fuente{font-size:12px;color:var(--gris);margin:-6px 0 14px}
+.cambio td:first-child{font-weight:640;color:var(--marino2);width:24%}
+.cambio .ant{color:#7b8592}
+.qz{margin:10px 0 6px}
+.qz .q{background:#fff;border:1px solid var(--linea);border-radius:9px;padding:15px 17px;margin:14px 0}
+.qz .qh{font-weight:640;font-size:14.2px;color:var(--marino);margin-bottom:10px}
+.qz .opt{display:block;padding:8px 11px;border:1px solid var(--linea);border-radius:6px;margin:6px 0;cursor:pointer;font-size:13.6px;transition:.12s}
+.qz .opt:hover{background:#f4f6f8}
+.qz .opt.sel{border-color:var(--marino2);background:#e8f3f1}
+.qz .opt.ok{border-color:var(--verde);background:#e8f4f0}
+.qz .opt.bad{border-color:var(--acento);background:#fbebec}
+.qz .exp{display:none;margin-top:10px;padding:10px 12px;background:#f6f8fa;border-radius:6px;font-size:13.2px;border-left:3px solid var(--marino2)}
+.qz .exp.show{display:block}
+.qz-score{font-size:15px;font-weight:650;color:var(--marino);margin:10px 0 18px;padding:12px 16px;background:#fff;border:1px solid var(--linea);border-radius:9px;display:none}
+.autoev{background:#eaf2f0;border-radius:10px;padding:4px 18px 14px;margin:30px 0 10px}
+.autoev>h3{margin-top:18px}
+.refs{font-size:12.8px}
+.refs li{margin-bottom:6px}
+.refs a{word-break:break-all}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:16px 0}
+.thr{display:flex;flex-wrap:wrap;gap:0;margin:16px 0 22px;border:1px solid var(--linea);border-radius:9px;overflow:hidden;background:#fff}
+.thr>div{flex:1 1 140px;padding:11px 13px;border-right:1px solid var(--linea);font-size:12.8px}
+.thr>div:last-child{border-right:none}
+.thr b{display:block;font-size:15px;color:var(--marino);margin-bottom:3px}
+.thr .v{background:#e8f4f0}.thr .a{background:#fdf6e8}.thr .r{background:#fbecec}
+@media print{.qz .exp{display:block}.autoev{background:#fff}}
+/* ===== Perlas por patología ===== */
+.perla{background:#fdf8ee;border:1px solid #ecdcb8;border-left:4px solid #b8862b;border-radius:0 9px 9px 0;padding:12px 16px 10px;margin:12px 0 18px;font-size:13.6px}
+.perla .pt{font-weight:660;color:#7a5512;font-size:14.5px;margin-bottom:6px}
+.perla .pt span{display:inline-block;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;background:#b8862b;color:#fff;border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:2px}
+.perla dl{display:grid;grid-template-columns:128px 1fr;gap:5px 14px;margin:4px 0 6px}
+.perla dt{font-weight:650;color:#8a6414;font-size:12.2px;padding-top:1px}
+.perla dd{margin:0}
+.perla .pq{border-top:1px dashed #e2cfa3;margin-top:8px;padding-top:7px}
+.perla .pq>b{font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:#8a6414}
+.perla .pq ul{margin:4px 0 2px;padding-left:19px}
+.perla .pq li{margin-bottom:4px}
+#soloperlas{display:block;width:calc(100% - 28px);margin:-4px 14px 12px;padding:7px 10px;border-radius:6px;border:1px solid #b8862b;background:transparent;color:#f0d9a6;font-family:inherit;font-weight:600;font-size:12.5px;cursor:pointer}
+#soloperlas[aria-pressed="true"]{background:#b8862b;color:#fff}
+body.solo-perlas main>div.inner>*:not(h2[id^="b"]):not(.perla){display:none!important}
+body.solo-perlas main>div.inner>h2[id^="b"]{margin-top:34px}
+@media (max-width:640px){.perla dl{grid-template-columns:1fr;gap:1px}.perla dd{margin-bottom:6px}}
+@media print{.perla{break-inside:avoid}}
+/* Bloque 0 · láminas de histología (SVG en línea, fuentes/guia/figuras/histologia.py) */
+.histo{--h-panel:#ffffff;--h-panel2:#f2f4f7;--h-fg:var(--tinta);--h-fg2:var(--gris);--h-fg3:#8a94a0;--h-line2:#c7cfd8;
+ --h-marino:var(--marino);--h-marino2:#2e6aa3;--h-rojo:#a3302a;--h-verde:var(--verde);--h-ambar:var(--ambar);--h-zona:#b0561c}
+.histo svg{display:block;width:100%;height:auto}
+.histo svg text{font-family:inherit}
+.histo .h-wide{overflow-x:auto;border:1px solid var(--linea);border-radius:8px;background:#fff;padding:10px}
+.histo .h-wide svg{min-width:520px}
+.histo .h-wide.he{padding:0;border:0;background:none}
+.histo figure.lam svg{background:#fff}
+.histo figure.lam figcaption b{color:var(--tinta)}
+.histo .h-tres{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.histo .h-minis{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.histo .h-minis figure.lam svg{padding:8px 8px 0}
+.h-ley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--gris);margin:10px 0 0}
+.h-ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:640px){.histo .h-minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.histo .h-wide{overflow:visible}.histo .h-wide svg{min-width:0}}
+.histo .hc{fill:#efb3c3;stroke:#cf8ca1;stroke-width:.8;stroke-linejoin:round}.histo .hn{fill:#4f3c86}.histo .hl{fill:#2b2160}

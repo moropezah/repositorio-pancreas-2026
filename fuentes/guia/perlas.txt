@@ -1,0 +1,139 @@
+# Perlas por patología · fuente de las cajas «Perlas» de la guía
+# Formato:
+#   # bNN_archivo.html          → bloque al que pertenecen las perlas siguientes
+#   @ <texto exacto del h3> :: <título de la perla>   → la caja se inserta después de ese h3
+#   Etiqueta: texto             → fila (Definición, Clínica, Examen físico, Patología, Laboratorio, Imagen, Endoscopía, Fisiopatología, Tratamiento)
+#   - texto                     → ítem de «Lo que preguntan»
+#   **texto**                   → negrita
+# Se regenera la guía con: python3 fuentes/guia/actualizar.py
+
+# b00_bases.html
+@ Lipasa y amilasa :: La enzima diagnostica, no gradúa
+Laboratorio: **Lipasa > 3 × LSN** con dolor compatible. Amilasa normal no descarta: normaliza en 3–5 días y puede salir falsamente baja con hipertrigliceridemia.
+Fisiopatología: La lipasa sube en 4–8 h y persiste 8–14 días; la amilasa sube en 6–12 h y cae en 3–5 días.
+- ¿La lipasa 50 × LSN es más grave que 5 × LSN? **No.**
+- Hiperlipasemia asintomática en ERC: aclaramiento reducido, habitualmente < 3 × LSN.
+- Macroamilasemia: amilasa sérica alta con amilasa urinaria baja.
+
+@ Pruebas de función pancreática :: Elastasa fecal bien interpretada
+Laboratorio: **< 100 µg/g** apoya insuficiencia exocrina; 100–200 zona gris; > 200 normal. Muestra **sólida**.
+- No se altera con PERT (es elastasa humana; las enzimas son porcinas).
+- Falsos positivos con diarrea acuosa (dilución).
+- Baja sensibilidad en la IPE leve: un valor normal no descarta en quien tiene clínica clara.
+
+# b01_pa_diagnostico.html
+@ Etiología :: Biliar hasta demostrar lo contrario
+Laboratorio: **ALT > 150 U/L** (≈ 3 × LSN) en las primeras 48 h orienta fuertemente a causa biliar. Triglicéridos y calcio **al ingreso**.
+Imagen: Ecografía a todos; repetirla si la primera fue mala (íleo, obesidad).
+- Primer episodio sin causa en > 40 años: descartar tumor o IPMN.
+- Alcohol: rara vez con consumo ocasional; el tabaco es cofactor independiente.
+- Fármacos más sólidos: azatioprina/6-MP, valproato, didanosina, estrógenos, L-asparaginasa.
+
+@ Gravedad: Atlanta revisada 2012 :: La línea de las 48 horas
+Definición: **Leve**: sin falla orgánica ni complicaciones. **Moderadamente grave**: falla transitoria (< 48 h) o complicación local/sistémica. **Grave**: falla persistente (> 48 h).
+Clínica: Falla orgánica = **Marshall ≥ 2** en respiratorio (PaO₂/FiO₂ ≤ 300), renal (creatinina ≥ 1,9 mg/dL) o cardiovascular (PAS < 90 sin respuesta a fluidos).
+- La gravedad definitiva se asigna a posteriori; al ingreso se habla de riesgo.
+- Una colección asintomática ya la hace moderadamente grave.
+- DBC: "crítica" = necrosis infectada + falla persistente.
+
+# b02_pa_manejo.html
+@ Fluidos :: WATERFALL en una línea
+Tratamiento: **Ringer lactato**; bolo de **10 mL/kg solo si hay hipovolemia**; luego **1,5 mL/kg/h**; reevaluar a las 3, 12, 24, 48 y 72 h.
+- Agresivo (20 mL/kg + 3 mL/kg/h): sobrecarga 20,5 % vs 6,3 %, sin beneficio.
+- Metas: FC < 120, PAM 65–85, diuresis > 0,5 mL/kg/h, BUN y hematocrito que bajan.
+- Hidroxietil-almidones: contraindicados.
+
+@ Pancreatitis biliar: CPRE y colecistectomía :: CPRE solo si hay colangitis u obstrucción
+Tratamiento: Colangitis → CPRE **≤ 24 h**. Sin colangitis ni obstrucción persistente → manejo médico (APEC), aun si se predice grave.
+- Colecistectomía en la **misma hospitalización** en la leve (PONCHO: 5 % vs 17 % de reingreso o muerte).
+- Con colecciones: diferir hasta resolución o ≥ 6 semanas.
+- No candidato a cirugía: esfinterotomía endoscópica.
+
+# b03_complicaciones.html
+@ Colecciones según Atlanta 2012 :: Cuatro nombres, dos ejes
+Definición: Eje 1: **necrosis sí o no**. Eje 2: **< 4 o > 4 semanas** (pared). Sin necrosis: APFC → pseudoquiste. Con necrosis: ANC → WON.
+Imagen: La RM o la ecografía muestran mejor los detritus sólidos que la TC (un "pseudoquiste" en TC puede ser una WON).
+- El pseudoquiste es raro tras una pancreatitis aguda; casi siempre es una WON.
+- No existe el "absceso pancreático" en la nomenclatura actual.
+- Gas en la colección = infección (o fístula).
+
+@ Abordaje escalonado (step-up) :: Postergar, drenar, necrosectomía si no basta
+Tratamiento: Antibióticos (meropenem) → **postergar** hasta la encapsulación (POINTER) → **drenaje** endoscópico transmural o percutáneo → **necrosectomía** si no basta → cirugía abierta solo de rescate.
+- PANTER: step-up mejor que necrosectomía abierta.
+- TENSION: endoscópico = quirúrgico en mortalidad, con menos fístulas.
+- LAMS: retirar en ≈ 4 semanas; conducto desconectado → pigtails de larga permanencia.
+
+# b04_recurrente_pep.html
+@ Estudio escalonado de la idiopática :: La endosonografía antes que la CPRE
+Tratamiento: Repetir lo básico → **endosonografía** → genética si < 35 años, recurrente o con antecedentes familiares.
+- No hacer CPRE diagnóstica ni manometría del esfínter de Oddi.
+- Divisum: la papilotomía menor no reduce los episodios (SHARP, JAMA 2026).
+- Colecistectomía empírica: decisión individual, evidencia débil.
+
+@ Pancreatitis post-CPRE :: AINE a todos, prótesis al de alto riesgo
+Tratamiento: **Indometacina o diclofenaco 100 mg rectal** a todos sin contraindicación; **prótesis pancreática** si hay canulación o inyección repetida del Wirsung, doble guía, precorte o ampulectomía.
+- SVI: indometacina sola inferior a prótesis + indometacina (14,9 % vs 11,7 %).
+- FLUYT: hidratación agresiva no suma al AINE.
+- Lo más eficaz: no hacer CPRE sin indicación terapéutica.
+
+# b05_pc_diagnostico.html
+@ Etiología: TIGAR-O versión 2 :: Casi siempre hay más de un factor
+Definición: **T**óxico-metabólica (alcohol, **tabaco**, calcio, triglicéridos, ERC), **I**diopática, **G**enética, **A**utoinmune, **R**ecurrente y grave, **O**bstructiva.
+- El tabaco es factor independiente y acelera la calcificación.
+- Idiopática precoz (< 35 años): estudio genético.
+- Obstructiva: no olvidar el tumor ni el IPMN del conducto principal.
+
+@ Diagnóstico por imagen :: TC o RM primero
+Imagen: **Calcificaciones** en TC = diagnóstico en contexto. Endosonografía (Rosemont) si TC/RM no concluyen.
+- 3–4 criterios menores de Rosemont = indeterminado (edad, tabaco, obesidad).
+- Cambridge marcado: cálculos, cavidad > 10 mm, obstrucción.
+- Masa en PC sin signo de penetración ductal: cáncer hasta demostrar lo contrario.
+
+# b06_pc_manejo.html
+@ Dolor :: Mecanismo antes que procedimiento
+Tratamiento: Abstinencia de alcohol **y tabaco**; tramadol; pregabalina o antidepresivos para el componente neuropático. Obstructivo con conducto dilatado: **cirugía precoz** (ESCAPE) o ESWL/endoscopía.
+- Las enzimas no tratan el dolor.
+- Bloqueo celíaco: no de rutina en PC.
+- Refractario sin dilatación: pancreatectomía total con autotrasplante de islotes (seleccionados).
+
+@ Insuficiencia exocrina y PERT :: La dosis que se olvida
+Tratamiento: **40.000–50.000 UL de lipasa por comida**, la mitad por colación, **durante** la comida. Si no responde: duplicar → agregar IBP → buscar otra causa.
+- No restringir grasas.
+- Meta: peso, músculo y vitaminas, no solo menos diarrea.
+- Cáncer de cabeza irresecable: PERT empírica.
+
+# b07_autoinmune.html
+@ Tipo 1 frente a tipo 2 :: IgG4 sistémica vs colitis ulcerosa
+Patología: Tipo 1: **LPSP** (fibrosis estoriforme, flebitis obliterante, IgG4+). Tipo 2: **IDCP** con lesión epitelial granulocítica.
+Clínica: Tipo 1: hombre > 60, ictericia indolora, otros órganos, recae. Tipo 2: 40–50 años, colitis ulcerosa (≈ 30 %), no recae.
+- IgG4 > 2 × LSN = nivel 1 de ICDC.
+- ≈ 10 % de los adenocarcinomas tiene IgG4 alta (casi siempre < 2 ×).
+- Respuesta a corticoides en 2–4 semanas; si no, replantear.
+
+# b08_quistes.html
+@ Kyoto 2024: estigmas de alto riesgo y características preocupantes :: HRS = cirugía; WF = endosonografía
+Imagen: **HRS**: ictericia (quiste cefálico), nódulo con realce **≥ 5 mm**, Wirsung **≥ 10 mm**, citología positiva. **WF**: quiste ≥ 30 mm, nódulo < 5 mm, pared engrosada, Wirsung 5–9,9, cambio abrupto de calibre con atrofia, adenopatías, crecimiento **≥ 2,5 mm/año**, pancreatitis, diabetes nueva, CA 19-9 alto.
+- Vigilancia: < 20 mm cada 18 meses tras el control de 6 meses; 20–30 mm cada 12 meses; ≥ 30 mm cada 6 meses.
+- Suspender en no candidatos quirúrgicos.
+- Líquido: CEA > 192 y glucosa < 50 mg/dL = mucinoso.
+
+# b09_adenocarcinoma.html
+@ Presentación y estudio :: Imagen antes que prótesis
+Imagen: **TC multifásica con protocolo de páncreas antes de la prótesis biliar**.
+Laboratorio: CA 19-9 con bilirrubina normal; 5–10 % Lewis negativo no lo produce.
+- Tejido por endosonografía con aguja de biopsia.
+- Germinal a todos; NGS somática (con ARN) a candidatos a terapia sistémica.
+- Diabetes nueva > 50 años con baja de peso: pensar en cáncer (ENDPAC).
+
+@ Tratamiento según estadio :: Lo que cambió en 2026
+Tratamiento: Resecable: cirugía + **mFOLFIRINOX** adyuvante. Limítrofe: **neoadyuvancia**. Metastásico: FOLFIRINOX, **NALIRIFOX** o gem-nab; **daraxonrasib** en 2.ª línea (RASolute 302: 13,2 vs 6,6 meses).
+- Olaparib: mantención en BRCA germinal tras platino.
+- KRAS nativo: buscar fusiones (NRG1, NTRK) por ARN.
+- Centros de alto volumen: ≥ 15–20 resecciones al año.
+
+# b10_tne.html
+@ Grado OMS 2022 :: Ki-67 manda
+Patología: G1 < 3 % · G2 3–20 % · G3 > 20 % (bien diferenciado) · **CNE** pobremente diferenciado (platino-etopósido).
+- Si Ki-67 y mitosis discrepan, se usa el mayor.
+- Cromogranina A: falsos positivos con IBP; no diagnostica.
+- PET con DOTATATE para estadificar y elegir radioligandos.

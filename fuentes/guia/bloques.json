@@ -1,0 +1,37 @@
+{
+  "titulo": "Páncreas 2026",
+  "actualizado": "diciembre 2026",
+  "grupos": [
+    {
+      "nombre": "Bases",
+      "bloques": [
+        {"id": "b0", "num": 0, "titulo": "Bases: anatomía, fisiología, enzimas e imágenes del páncreas", "corto": "Anatomía · enzimas · imágenes", "archivo": "b00_bases.html"}
+      ]
+    },
+    {
+      "nombre": "Pancreatitis aguda",
+      "bloques": [
+        {"id": "b1", "num": 1, "titulo": "Pancreatitis aguda: diagnóstico, etiología y gravedad", "corto": "PA · diagnóstico y gravedad", "archivo": "b01_pa_diagnostico.html"},
+        {"id": "b2", "num": 2, "titulo": "Pancreatitis aguda: manejo de las primeras 72 horas", "corto": "PA · primeras 72 h", "archivo": "b02_pa_manejo.html"},
+        {"id": "b3", "num": 3, "titulo": "Complicaciones locales: colecciones, necrosis y abordaje escalonado", "corto": "Colecciones y necrosis", "archivo": "b03_complicaciones.html"},
+        {"id": "b4", "num": 4, "titulo": "Pancreatitis aguda recurrente, idiopática y post-CPRE", "corto": "Recurrente · idiopática · post-CPRE", "archivo": "b04_recurrente_pep.html"}
+      ]
+    },
+    {
+      "nombre": "Pancreatitis crónica",
+      "bloques": [
+        {"id": "b5", "num": 5, "titulo": "Pancreatitis crónica: definición, etiología y diagnóstico", "corto": "PC · etiología y diagnóstico", "archivo": "b05_pc_diagnostico.html"},
+        {"id": "b6", "num": 6, "titulo": "Pancreatitis crónica: dolor, complicaciones, diabetes 3c e insuficiencia exocrina", "corto": "PC · dolor · IPE · DM 3c", "archivo": "b06_pc_manejo.html"},
+        {"id": "b7", "num": 7, "titulo": "Pancreatitis autoinmune y enfermedad relacionada con IgG4", "corto": "Autoinmune e IgG4", "archivo": "b07_autoinmune.html"}
+      ]
+    },
+    {
+      "nombre": "Neoplasias",
+      "bloques": [
+        {"id": "b8", "num": 8, "titulo": "Lesiones quísticas del páncreas e IPMN (Kyoto 2024)", "corto": "Quistes · IPMN", "archivo": "b08_quistes.html"},
+        {"id": "b9", "num": 9, "titulo": "Adenocarcinoma de páncreas: detección, estadificación, tratamiento y paliación", "corto": "Adenocarcinoma", "archivo": "b09_adenocarcinoma.html"},
+        {"id": "b10", "num": 10, "titulo": "Tumores neuroendocrinos pancreáticos y otros tumores sólidos", "corto": "TNE y otros sólidos", "archivo": "b10_tne.html"}
+      ]
+    }
+  ]
+}

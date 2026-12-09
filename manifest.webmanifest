@@ -1,0 +1,48 @@
+{
+ "id": "./?app=pancreas-2026",
+ "name": "Repositorio Páncreas 2026",
+ "short_name": "Páncreas 2026",
+ "description": "Guía de estudio, consulta rápida, vademécum, calculadoras y quiz de enfermedades del páncreas. Dr. Moisés Oropeza Hernández.",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f3f6f5",
+ "theme_color": "#0d4d4a",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Guía de estudio",
+   "url": "guia-2026.html"
+  },
+  {
+   "name": "Calculadoras",
+   "url": "calc/"
+  },
+  {
+   "name": "Quiz",
+   "url": "quiz/"
+  },
+  {
+   "name": "Vademécum",
+   "url": "./#vademecum"
+  }
+ ]
+}
