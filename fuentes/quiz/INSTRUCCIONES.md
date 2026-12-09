@@ -4,8 +4,8 @@ El progreso se guarda siempre en el navegador. Para sincronizarlo entre disposit
 
 ## Activar la conexión (una sola vez, ~5 minutos)
 
-1. Cree una hoja de cálculo nueva en Google Drive llamada **Quiz Páncreas 2026 · Progreso** y copie su ID (lo que va entre `/d/` y `/edit` en la URL).
-2. En la hoja → **Extensiones → Apps Script**. Borre el contenido de `Código.gs`, pegue el de `fuentes/quiz/Code.gs` y reemplace `PEGAR_AQUI_EL_ID_DE_LA_HOJA` por el ID. Guarde.
+1. La hoja ya existe: **Quiz Páncreas 2026 · Progreso** (https://docs.google.com/spreadsheets/d/18iilcfTXmq-tFd7gokMxs_ET_18Qwsy7-gaUjw612y0/edit). Su ID ya está escrito en `Code.gs`.
+2. En la hoja → **Extensiones → Apps Script**. Borre el contenido de `Código.gs`, pegue el de `fuentes/quiz/Code.gs` (ya trae el ID) y guarde.
 3. **Implementar → Nueva implementación** → tipo **Aplicación web**.
    - Ejecutar como: **Yo**.
    - Quién tiene acceso: **Cualquier usuario**.
