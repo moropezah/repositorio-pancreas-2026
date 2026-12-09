@@ -1,6 +1,6 @@
 /* Service worker · Repositorio Páncreas 2026 · versión 2026-12-08a */
 const PREFIX='pancreas-completa-';
-const CACHE=PREFIX+'2026-12-09a';
+const CACHE=PREFIX+'2026-12-09b';
 const FONTS='pancreas-fonts-v1';
 const ASSETS=["./", "index.html", "guia-2026.html", "calc/", "calc/index.html", "quiz/", "quiz/index.html", "manifest.webmanifest", "buscador.js", "buscador.css", "buscador-indice.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 const FONT_CSS=["https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"];

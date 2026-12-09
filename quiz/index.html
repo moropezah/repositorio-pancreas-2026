@@ -1757,7 +1757,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 /* ---------- almacenamiento: este navegador + nube (Google Sheets) ---------- */
 const KEY="quizPancreas_2026";
-const CLOUD_DEF={api:"",token:"pancreas-2026"};
+const CLOUD_DEF={api:"https://script.google.com/macros/s/AKfycbzm3XW8ZTjgj5OCvZD5bdWmChv6LwAQLD5mnN-Vp8tj4rgKxB026L5-wFJP8kQZ8cLw/exec",token:"pancreas-2026"};
 const CLOUD=(()=>{let o={};try{o=JSON.parse(localStorage.getItem("quizPancreas_cloud")||"{}")}catch(e){}
   const api=o.api||CLOUD_DEF.api, tk=o.token||CLOUD_DEF.token;return {api:api.startsWith("http")?api:"",tokens:[tk],token:tk,id:"quizPancreas_2026"}})();
 let tokenReady=null;         // se resuelve cuando se sabe qué clave acepta el script
